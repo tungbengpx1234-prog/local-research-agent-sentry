@@ -1,0 +1,255 @@
+{
+  "model": "qwen2.5:7b-local-sim",
+  "cost_usd": 0.0,
+  "baseline": {
+    "queries_run": 8,
+    "conversations": 3,
+    "conversation_ids": [
+      "conv_pricing_01_baseline",
+      "conv_reliability_02_baseline",
+      "conv_security_limits_03_baseline"
+    ],
+    "total_spans": 90,
+    "llm_calls": 45,
+    "tool_calls": 37,
+    "tool_errors": 14,
+    "tool_errors_by_name": {
+      "read_doc": 8,
+      "calculate": 6
+    },
+    "input_tokens": 161524,
+    "output_tokens": 2954,
+    "total_tokens": 164478,
+    "mean_tokens_per_query": 20559.8,
+    "total_latency_ms": 3689.71,
+    "mean_latency_ms": 461.21
+  },
+  "fixed": {
+    "queries_run": 8,
+    "conversations": 3,
+    "conversation_ids": [
+      "conv_pricing_01_fixed",
+      "conv_reliability_02_fixed",
+      "conv_security_limits_03_fixed"
+    ],
+    "total_spans": 62,
+    "llm_calls": 31,
+    "tool_calls": 23,
+    "tool_errors": 0,
+    "tool_errors_by_name": {},
+    "input_tokens": 39660,
+    "output_tokens": 2309,
+    "total_tokens": 41969,
+    "mean_tokens_per_query": 5246.1,
+    "total_latency_ms": 1273.28,
+    "mean_latency_ms": 159.16
+  },
+  "improvements": {
+    "input_tokens_saved": 121864,
+    "input_tokens_reduction_pct": 75.4,
+    "total_tokens_saved": 122509,
+    "total_tokens_reduction_pct": 74.5,
+    "llm_calls_saved": 14,
+    "llm_calls_reduction_pct": 31.1,
+    "tool_calls_saved": 14,
+    "tool_errors_eliminated": 14,
+    "tool_errors_reduction_pct": 100.0,
+    "mean_latency_reduction_pct": 65.5
+  },
+  "per_query_baseline": [
+    {
+      "conversation_id": "conv_pricing_01_baseline",
+      "query": "What is the annual cost of the Growth plan with the 15% annual prepaid discount?",
+      "answer": "Based on [pricing_and_quotas]: | Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests | | --- | --- | --- | --- | --- | | Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 | | Starter | $49 | 25,000,000 | $1.80 | 25 | | Growth | $299 | 200,00. Calculated result: 3049.8 (from 299 * 12 * 0.85).",
+      "llm_calls": 6,
+      "tool_calls": 5,
+      "tool_errors": 2,
+      "input_tokens": 12052,
+      "output_tokens": 398,
+      "total_tokens": 12450,
+      "wall_latency_ms": 320.62
+    },
+    {
+      "conversation_id": "conv_pricing_01_baseline",
+      "query": "What is the annual cost of the Enterprise plan with the 15% annual prepaid discount?",
+      "answer": "Based on [pricing_and_quotas]: | Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests | | --- | --- | --- | --- | --- | | Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 | | Starter | $49 | 25,000,000 | $1.80 | 25 | | Growth | $299 | 200,00. Calculated result: 15289.8 (from 1499 * 12 * 0.85).",
+      "llm_calls": 6,
+      "tool_calls": 5,
+      "tool_errors": 2,
+      "input_tokens": 21845,
+      "output_tokens": 402,
+      "total_tokens": 22247,
+      "wall_latency_ms": 498.32
+    },
+    {
+      "conversation_id": "conv_pricing_01_baseline",
+      "query": "Calculate the total monthly cost on Starter if we use 50 million tokens (including overage).",
+      "answer": "Based on [pricing_and_quotas]: | Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests | | --- | --- | --- | --- | --- | | Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 | | Starter | $49 | 25,000,000 | $1.80 | 25 | | Growth | $299 | 200,00. Calculated result: 94.0 (from 49 + (50 - 25) * 1.80).",
+      "llm_calls": 6,
+      "tool_calls": 5,
+      "tool_errors": 2,
+      "input_tokens": 31758,
+      "output_tokens": 414,
+      "total_tokens": 32172,
+      "wall_latency_ms": 680.41
+    },
+    {
+      "conversation_id": "conv_pricing_01_baseline",
+      "query": "How much does 100 GB of vector storage cost per month?",
+      "answer": "Based on [pricing_and_quotas]: | Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests | | --- | --- | --- | --- | --- | | Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 | | Starter | $49 | 25,000,000 | $1.80 | 25 | | Growth | $299 | 200,00. Calculated result: 23.75 (from (100 - 5) * 0.25).",
+      "llm_calls": 6,
+      "tool_calls": 5,
+      "tool_errors": 2,
+      "input_tokens": 41513,
+      "output_tokens": 394,
+      "total_tokens": 41907,
+      "wall_latency_ms": 857.4
+    },
+    {
+      "conversation_id": "conv_reliability_02_baseline",
+      "query": "What is the error budget ratio between Fast Path Inference and Gateway API?",
+      "answer": "Based on [slo_metrics]: - **Gateway API**: 99.95% monthly uptime (error budget: 21.6 minutes per 30-day month). - **Fast Path Inference**: 99.90% monthly uptime (error budget: 43.2 minutes per 30-day month). - **Vector Search API**: 99.95% monthly uptime. - Gateway auth & routing ove. Calculated result: 2.0 (from 43.2 / 21.6).",
+      "llm_calls": 5,
+      "tool_calls": 4,
+      "tool_errors": 1,
+      "input_tokens": 9234,
+      "output_tokens": 335,
+      "total_tokens": 9569,
+      "wall_latency_ms": 252.39
+    },
+    {
+      "conversation_id": "conv_reliability_02_baseline",
+      "query": "What caused the November 2026 incident and how many requests failed per minute?",
+      "answer": "Based on [incident_2026_11]: On November 4, 2026, between 14:12 UTC and 14:49 UTC (duration: 37 minutes), the `eu-central-1` Vector Search API experienced elevated p99 latency (peaking at 2,400 ms) and a 6.4% HTTP 503 error rate. Approximately 18,400 tenant requests failed. A schema misma. Calculated result: 497.2973 (from 18400 / 37).",
+      "llm_calls": 6,
+      "tool_calls": 5,
+      "tool_errors": 2,
+      "input_tokens": 20369,
+      "output_tokens": 364,
+      "total_tokens": 20733,
+      "wall_latency_ms": 467.03
+    },
+    {
+      "conversation_id": "conv_security_limits_03_baseline",
+      "query": "What is the maximum burst requests per minute on the Growth tier?",
+      "answer": "Based on [api_rate_limits]: - **Free Developer**: 20 requests/minute, 40,000 tokens/minute. - **Starter**: 120 requests/minute, 300,000 tokens/minute. - **Growth**: 600 requests/minute, 2,000,000 tokens/minute. - **Enterprise**: 3,000 requests/minute, 15,000,000 tokens/minute. Every API . Calculated result: 720.0 (from 600 * 1.20).",
+      "llm_calls": 6,
+      "tool_calls": 5,
+      "tool_errors": 2,
+      "input_tokens": 11776,
+      "output_tokens": 386,
+      "total_tokens": 12162,
+      "wall_latency_ms": 312.59
+    },
+    {
+      "conversation_id": "conv_security_limits_03_baseline",
+      "query": "How often do service-to-service mTLS certificates rotate and what is the max security bounty?",
+      "answer": "Based on [security_policy]: - **Tier 1 (Restricted)**: Customer API keys, OAuth secrets, billing credentials. Encrypted at rest with AES-256-GCM using customer-managed KMS keys and never logged. - **Tier 2 (Confidential)**: Customer prompts, model completions, and RAG documents. Zero dat.",
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 1,
+      "input_tokens": 12977,
+      "output_tokens": 261,
+      "total_tokens": 13238,
+      "wall_latency_ms": 303.47
+    }
+  ],
+  "per_query_fixed": [
+    {
+      "conversation_id": "conv_pricing_01_fixed",
+      "query": "What is the annual cost of the Growth plan with the 15% annual prepaid discount?",
+      "answer": "Based on [pricing_and_quotas]: | Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests | | --- | --- | --- | --- | --- | | Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 | | Starter | $49 | 25,000,000 | $1.80 | 25 | | Growth | $299 | 200,00. Calculated result: 3049.8 (from 299 * 12 * 0.85).",
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 4471,
+      "output_tokens": 311,
+      "total_tokens": 4782,
+      "wall_latency_ms": 154.79
+    },
+    {
+      "conversation_id": "conv_pricing_01_fixed",
+      "query": "What is the annual cost of the Enterprise plan with the 15% annual prepaid discount?",
+      "answer": "Based on [pricing_and_quotas]: | Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests | | --- | --- | --- | --- | --- | | Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 | | Starter | $49 | 25,000,000 | $1.80 | 25 | | Growth | $299 | 200,00. Calculated result: 15289.8 (from 1499 * 12 * 0.85).",
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 5274,
+      "output_tokens": 313,
+      "total_tokens": 5587,
+      "wall_latency_ms": 169.1
+    },
+    {
+      "conversation_id": "conv_pricing_01_fixed",
+      "query": "Calculate the total monthly cost on Starter if we use 50 million tokens (including overage).",
+      "answer": "Based on [pricing_and_quotas]: | Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests | | --- | --- | --- | --- | --- | | Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 | | Starter | $49 | 25,000,000 | $1.80 | 25 | | Growth | $299 | 200,00. Calculated result: 94.0 (from 49 + (50 - 25) * 1.80).",
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 6135,
+      "output_tokens": 325,
+      "total_tokens": 6460,
+      "wall_latency_ms": 186.2
+    },
+    {
+      "conversation_id": "conv_pricing_01_fixed",
+      "query": "How much does 100 GB of vector storage cost per month?",
+      "answer": "Based on [pricing_and_quotas]: - Vector storage: $0.25 per GB-month after the first 5 GB free. - Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).. Calculated result: 23.75 (from (100 - 5) * 0.25).",
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 6641,
+      "output_tokens": 278,
+      "total_tokens": 6919,
+      "wall_latency_ms": 189.7
+    },
+    {
+      "conversation_id": "conv_reliability_02_fixed",
+      "query": "What is the error budget ratio between Fast Path Inference and Gateway API?",
+      "answer": "Based on [slo_metrics]: - **Gateway API**: 99.95% monthly uptime (error budget: 21.6 minutes per 30-day month). - **Fast Path Inference**: 99.90% monthly uptime (error budget: 43.2 minutes per 30-day month). - **Vector Search API**: 99.95% monthly uptime.. Calculated result: 2.0 (from 43.2 / 21.6).",
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 4310,
+      "output_tokens": 296,
+      "total_tokens": 4606,
+      "wall_latency_ms": 149.57
+    },
+    {
+      "conversation_id": "conv_reliability_02_fixed",
+      "query": "What caused the November 2026 incident and how many requests failed per minute?",
+      "answer": "Based on [incident_2026_11]: On November 4, 2026, between 14:12 UTC and 14:49 UTC (duration: 37 minutes), the `eu-central-1` Vector Search API experienced elevated p99 latency (peaking at 2,400 ms) and a 6.4% HTTP 503 error rate. Approximately 18,400 tenant requests failed.. Calculated result: 497.2973 (from 18400 / 37).",
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 5032,
+      "output_tokens": 278,
+      "total_tokens": 5310,
+      "wall_latency_ms": 160.29
+    },
+    {
+      "conversation_id": "conv_security_limits_03_fixed",
+      "query": "What is the maximum burst requests per minute on the Growth tier?",
+      "answer": "Based on [api_rate_limits]: Growth and Enterprise tiers include a 20% short-burst allowance for up to 10 seconds per minute to absorb traffic spikes during batch webhook ingestion. Customers running predictable high-throughput workloads can reserve Provisioned Throughput Units (PTUs) in . Calculated result: 720.0 (from 600 * 1.20).",
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 4371,
+      "output_tokens": 284,
+      "total_tokens": 4655,
+      "wall_latency_ms": 149.11
+    },
+    {
+      "conversation_id": "conv_security_limits_03_fixed",
+      "query": "How often do service-to-service mTLS certificates rotate and what is the max security bounty?",
+      "answer": "Based on [security_policy]: - Service-to-service mTLS certificates rotate automatically every 24 hours. - Production SSH access is disabled; engineers use short-lived OIDC tokens (max 4-hour TTL) via bastion audit proxies. - External security researchers can report vulnerabilities via th.",
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "input_tokens": 3426,
+      "output_tokens": 224,
+      "total_tokens": 3650,
+      "wall_latency_ms": 116.52
+    }
+  ]
+}
