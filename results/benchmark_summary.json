@@ -4,45 +4,28 @@
   "baseline": {
     "queries_run": 8,
     "conversations": 3,
-    "conversation_ids": [
-      "conv_pricing_01_baseline",
-      "conv_reliability_02_baseline",
-      "conv_security_limits_03_baseline"
-    ],
-    "total_spans": 90,
     "llm_calls": 45,
     "tool_calls": 37,
     "tool_errors": 14,
-    "tool_errors_by_name": {
-      "read_doc": 8,
-      "calculate": 6
-    },
     "input_tokens": 161524,
     "output_tokens": 2954,
     "total_tokens": 164478,
     "mean_tokens_per_query": 20559.8,
-    "total_latency_ms": 3689.71,
-    "mean_latency_ms": 461.21
+    "total_latency_ms": 3693.35,
+    "mean_latency_ms": 461.67
   },
   "fixed": {
     "queries_run": 8,
     "conversations": 3,
-    "conversation_ids": [
-      "conv_pricing_01_fixed",
-      "conv_reliability_02_fixed",
-      "conv_security_limits_03_fixed"
-    ],
-    "total_spans": 62,
     "llm_calls": 31,
     "tool_calls": 23,
     "tool_errors": 0,
-    "tool_errors_by_name": {},
     "input_tokens": 39660,
     "output_tokens": 2309,
     "total_tokens": 41969,
     "mean_tokens_per_query": 5246.1,
-    "total_latency_ms": 1273.28,
-    "mean_latency_ms": 159.16
+    "total_latency_ms": 1277.17,
+    "mean_latency_ms": 159.65
   },
   "improvements": {
     "input_tokens_saved": 121864,
@@ -54,7 +37,7 @@
     "tool_calls_saved": 14,
     "tool_errors_eliminated": 14,
     "tool_errors_reduction_pct": 100.0,
-    "mean_latency_reduction_pct": 65.5
+    "mean_latency_reduction_pct": 65.4
   },
   "per_query_baseline": [
     {
@@ -67,7 +50,7 @@
       "input_tokens": 12052,
       "output_tokens": 398,
       "total_tokens": 12450,
-      "wall_latency_ms": 320.62
+      "wall_latency_ms": 320.95
     },
     {
       "conversation_id": "conv_pricing_01_baseline",
@@ -79,7 +62,7 @@
       "input_tokens": 21845,
       "output_tokens": 402,
       "total_tokens": 22247,
-      "wall_latency_ms": 498.32
+      "wall_latency_ms": 498.57
     },
     {
       "conversation_id": "conv_pricing_01_baseline",
@@ -91,7 +74,7 @@
       "input_tokens": 31758,
       "output_tokens": 414,
       "total_tokens": 32172,
-      "wall_latency_ms": 680.41
+      "wall_latency_ms": 681.13
     },
     {
       "conversation_id": "conv_pricing_01_baseline",
@@ -103,7 +86,7 @@
       "input_tokens": 41513,
       "output_tokens": 394,
       "total_tokens": 41907,
-      "wall_latency_ms": 857.4
+      "wall_latency_ms": 855.88
     },
     {
       "conversation_id": "conv_reliability_02_baseline",
@@ -115,7 +98,7 @@
       "input_tokens": 9234,
       "output_tokens": 335,
       "total_tokens": 9569,
-      "wall_latency_ms": 252.39
+      "wall_latency_ms": 252.69
     },
     {
       "conversation_id": "conv_reliability_02_baseline",
@@ -127,7 +110,7 @@
       "input_tokens": 20369,
       "output_tokens": 364,
       "total_tokens": 20733,
-      "wall_latency_ms": 467.03
+      "wall_latency_ms": 467.38
     },
     {
       "conversation_id": "conv_security_limits_03_baseline",
@@ -139,7 +122,7 @@
       "input_tokens": 11776,
       "output_tokens": 386,
       "total_tokens": 12162,
-      "wall_latency_ms": 312.59
+      "wall_latency_ms": 313.33
     },
     {
       "conversation_id": "conv_security_limits_03_baseline",
@@ -151,7 +134,7 @@
       "input_tokens": 12977,
       "output_tokens": 261,
       "total_tokens": 13238,
-      "wall_latency_ms": 303.47
+      "wall_latency_ms": 303.42
     }
   ],
   "per_query_fixed": [
@@ -165,7 +148,7 @@
       "input_tokens": 4471,
       "output_tokens": 311,
       "total_tokens": 4782,
-      "wall_latency_ms": 154.79
+      "wall_latency_ms": 155.19
     },
     {
       "conversation_id": "conv_pricing_01_fixed",
@@ -177,7 +160,7 @@
       "input_tokens": 5274,
       "output_tokens": 313,
       "total_tokens": 5587,
-      "wall_latency_ms": 169.1
+      "wall_latency_ms": 169.61
     },
     {
       "conversation_id": "conv_pricing_01_fixed",
@@ -189,7 +172,7 @@
       "input_tokens": 6135,
       "output_tokens": 325,
       "total_tokens": 6460,
-      "wall_latency_ms": 186.2
+      "wall_latency_ms": 186.41
     },
     {
       "conversation_id": "conv_pricing_01_fixed",
@@ -201,7 +184,7 @@
       "input_tokens": 6641,
       "output_tokens": 278,
       "total_tokens": 6919,
-      "wall_latency_ms": 189.7
+      "wall_latency_ms": 190.2
     },
     {
       "conversation_id": "conv_reliability_02_fixed",
@@ -213,7 +196,7 @@
       "input_tokens": 4310,
       "output_tokens": 296,
       "total_tokens": 4606,
-      "wall_latency_ms": 149.57
+      "wall_latency_ms": 149.82
     },
     {
       "conversation_id": "conv_reliability_02_fixed",
@@ -225,7 +208,7 @@
       "input_tokens": 5032,
       "output_tokens": 278,
       "total_tokens": 5310,
-      "wall_latency_ms": 160.29
+      "wall_latency_ms": 160.51
     },
     {
       "conversation_id": "conv_security_limits_03_fixed",
@@ -237,7 +220,7 @@
       "input_tokens": 4371,
       "output_tokens": 284,
       "total_tokens": 4655,
-      "wall_latency_ms": 149.11
+      "wall_latency_ms": 148.91
     },
     {
       "conversation_id": "conv_security_limits_03_fixed",

@@ -22,9 +22,33 @@ Measured directly from captured `sentry-sdk 3.1.0` v2 span envelopes across **8 
 | Input Tokens (`gen_ai.usage.input_tokens`) | 161,524 | 39,660 | **-75.4%** (-121,864) |
 | Output Tokens (`gen_ai.usage.output_tokens`) | 2,954 | 2,309 | -21.8% |
 | Total Tokens | 164,478 | 41,969 | **-74.5%** (-122,509) |
-| Mean Latency per Query | 461.21 ms | 159.16 ms | **-65.5%** |
+| Mean Latency per Query | 461.67 ms | 159.65 ms | **-65.4%** |
 
-![Baseline vs Fixed Comparison](results/comparison_chart.png)
+---
+
+## Sentry UI Screenshots (Live Traces on the Free Developer Plan)
+
+All 8 queries were sent to Sentry in both `baseline` and `fixed` modes (16 agent runs in total). These screenshots were captured from the real Sentry UI.
+
+**Sentry → Explore → Agents:** 16 Agent Runs and 60 Tool Calls (37 baseline + 23 fixed). The Conversations list compares each session: `conv_pricing_01_baseline` shows 24 LLM calls and 8 errors, while `conv_pricing_01_fixed` shows 16 LLM calls and 0 errors.
+
+![Sentry Explore → Agents: 16 Agent Runs, 60 Tool Calls, and 6 conversations comparing baseline vs fixed](results/sentry_agents_conversations.png)
+
+**Conversation Transcript — `conv_pricing_01_baseline`:** 24 LLM calls, 108K tokens, 8 errors. Each of the 4 turns shows *5 tool calls, 2 errors*.
+
+![Sentry Conversation Transcript for conv_pricing_01_baseline: 24 LLM calls, 108K tokens, 8 errors](results/sentry_conversation_baseline.png)
+
+**Timeline Waterfall — `conv_pricing_01_baseline`:** red error spans on `read_doc` (called with the `.md` suffix, e.g. `doc_id: "pricing_and_quotas.md"`) and on `calculate` (called with `$`/`%` symbols, e.g. `"$299 * 12 * (1 - 15%)"`). Turn 1 uses 12K tokens / 320 ms and Turn 2 uses 22K tokens / 498 ms; the first `chat` span on Turn 1 already carries 1.2K input tokens because of the verbose system prompt.
+
+![Sentry Timeline Waterfall for conv_pricing_01_baseline with red error spans on read_doc and calculate](results/sentry_timeline_baseline.png)
+
+**Timeline Waterfall — `conv_pricing_01_fixed`:** 16 LLM calls, 23K tokens, 0 errors, a 78.7% token reduction for this single conversation (108,776 → 23,748 total tokens). Clean spans: Turn 1 uses 4.7K tokens / 154 ms and Turn 2 uses 5.5K tokens / 169 ms; the first `chat` span on Turn 1 carries only 607 input tokens.
+
+![Sentry Timeline Waterfall for conv_pricing_01_fixed: 16 LLM calls, 23K tokens, 0 errors](results/sentry_timeline_fixed.png)
+
+**Benchmark comparison across all 8 queries:** total tokens 164,478 → 41,969, tool errors 14 → 0, mean latency 461.7 ms → 159.7 ms.
+
+![Baseline vs Fixed comparison chart across all 8 queries](results/comparison_chart.png)
 
 ---
 
@@ -63,9 +87,9 @@ This runs all 8 multi-turn queries in both `baseline` and `fixed` modes using Se
    python benchmark.py --send-to-sentry
    ```
 4. Open Sentry and inspect:
-   - **Dashboards → AI Agents → Overview / Models / Tools** (see `read_doc` and `calculate` errors drop from 14 to 0)
-   - **Traces → AI Spans** (compare the 6-turn baseline waterfall against the clean 4-turn fixed waterfall)
-   - **AI Agents → Conversations** (replay `conv_pricing_01_baseline` vs `conv_pricing_01_fixed`)
+   - **Explore → Agents** (Agent Runs, Tool Calls, and the Conversations list; see errors drop from 14 to 0)
+   - **Explore → Agents → Conversation → Timeline** (compare the baseline waterfall, with red error spans, against the clean fixed waterfall)
+   - **Explore → Agents → Conversations** (open `conv_pricing_01_baseline` vs `conv_pricing_01_fixed` and switch between Transcript and Timeline)
 
 ### 4. Optional: Run Against a Live Open-Weight Model (Ollama)
 ```bash
