@@ -109,7 +109,7 @@ All 8 queries were sent to Sentry in both `baseline` and `fixed` modes (16 agent
 
 ---
 
-## Quick Start ($0, No API Keys Required)
+## Quick Start: $0 Deterministic Mode (No API Keys Required)
 
 ```bash
 python3 -m venv .venv
@@ -164,7 +164,71 @@ ollama pull qwen2.5:7b
 python run_demo.py --mode both
 ```
 
+
 ---
+
+## Live OpenAI Validation Mode (`gpt-4o-mini`)
+
+The same baseline-vs-hardened comparison, run against a **real OpenAI model** with real tool calling (`openai` Python SDK, Chat Completions API). This mode is optional: it needs `OPENAI_API_KEY`, and the default `$0 Deterministic Mode` above is unchanged.
+
+![Live gpt-4o-mini validation: headline metrics, input tokens per query, and stability across 3 repeats](assets/live_openai_validation.png)
+
+**Setup and run**
+
+```bash
+pip install -r requirements-live.txt      # adds the official openai SDK
+export OPENAI_API_KEY=...                 # read from the environment, never logged or committed
+python live_openai_benchmark.py --repeats 3
+python scripts/make_live_visual.py        # rebuilds assets/live_openai_validation.png from the JSON
+```
+
+To also forward the live traces to Sentry, put `SENTRY_DSN` in `.env` and add `--send-to-sentry`. The script always keeps a local copy of the real `sentry-sdk` span envelopes.
+
+**What is measured.** 5 research queries in 3 multi-turn conversations, `temperature=0`, `max_tokens=400`. Tokens are the **billed** counts returned by the API (`usage.prompt_tokens` / `usage.completion_tokens`). Cost uses the gpt-4o-mini Standard list price ($0.15 / 1M input, $0.075 / 1M cached input, $0.60 / 1M output). Latency is wall-clock time per agent turn, network included. The committed run (`results/live_openai_benchmark.json`, 2026-12-20T13:20:33 UTC) used `gpt-4o-mini-2024-07-18` and cost about $0.0132 for all 3 repeats.
+
+| Metric (repeat 1) | Baseline | Hardened | Change |
+| --- | ---: | ---: | ---: |
+| Correct answers (of 5) | 5 | 4 | 5 → 4 |
+| LLM calls (`gen_ai.chat`) | 15 | 18 | +20.0% |
+| Tool calls (`gen_ai.execute_tool`) | 15 | 15 | 0.0% |
+| Tool errors (`status="error"`) | 0 | 0 | 0 → 0 |
+| Input tokens (API `usage.prompt_tokens`) | 18,897 | 9,938 | -47.4% |
+| of which cached input tokens | 9,856 | 0 | 9,856 → 0 |
+| Output tokens | 702 | 632 | -10.0% |
+| Total tokens | 19,599 | 10,570 | -46.1% |
+| `read_doc` payload returned (chars) | 6,795 | 3,060 | -55.0% |
+| Mean latency per query (wall clock) | 4,080.41 ms | 4,696.97 ms | +15.1% |
+| Estimated cost per 1,000 queries | $0.5033 | $0.3740 | -25.7% |
+
+| Metric (mean of 3 repeats, min–max) | Baseline | Hardened | Change of means |
+| --- | ---: | ---: | ---: |
+| Input tokens | 18,903 (18,850–18,961) | 10,202 (9,938–10,729) | -46.0% |
+| Total tokens | 19,587 (19,510–19,653) | 10,837 (10,566–11,375) | -44.7% |
+| LLM calls | 15 | 18 (18–19) | +22.2% |
+| Tool errors | 0 | 0 | 0 → 0 |
+| Correct answers (of 5) | 5.00 | 4.33 (4.00–5.00) | 5 → 4.33 |
+| Mean latency per query (ms) | 4,015 (3,749–4,216) | 4,763 (4,697–4,803) | +18.6% |
+| Estimated cost per 1,000 queries | $0.496 ($0.471–$0.514) | $0.382 ($0.373–$0.399) | -23.0% |
+
+### Per-Query Detail (Repeat 1)
+
+| # | Scenario | Baseline (LLM calls / input tokens / correct) | Hardened (LLM calls / input tokens / correct) | Hardened agent span ID |
+| --- | --- | --- | --- | --- |
+| L1 | multi-step tool use + retry trap (read_doc .md suffix, calculate $ / %) | 4 / 4,166 / yes | 4 / 2,071 / yes | `b58983b601697ebd` |
+| L2 | multi-turn follow-up (history replay / context growth) | 2 / 2,948 / yes | 4 / 2,302 / yes | `a2b2677975e11302` |
+| L3 | oversized tool payload (full document + appendix) + overage arithmetic | 2 / 3,371 / yes | 4 / 2,668 / yes | `90e7c53e4ddbc5a6` |
+| L4 | multi-step reasoning + rate calculation from an incident report | 4 / 5,016 / yes | 3 / 1,465 / no | `930ab7afb3072fb0` |
+| L5 | two-fact lookup across one security document | 3 / 3,396 / yes | 3 / 1,432 / yes | `822acc0cf3f0b681` |
+
+### What the Live Run Confirms, and What It Does Not
+
+- **Confirmed: the context fixes cut real billed tokens and cost.** Input tokens fell 47.4% in repeat 1 (18,897 → 9,938), and the `read_doc` payload shrank 55.0% (6,795 → 3,060 chars) because the hardened `read_doc` returns one section. Estimated cost per 1,000 queries fell 25.7%.
+- **Not reproduced: the silent tool errors.** `gpt-4o-mini` did not fall into the baseline traps: it passed `doc_id="pricing_and_quotas"` without the `.md` suffix and wrote `299 * 12 * (1 - 0.15)` instead of `"$299 * 12 * (1 - 15%)"`. Tool errors were **0 in both modes** in all 3 repeats. The 14 silent errors in the $0 benchmark come from the deterministic simulator, which copies the `file_name` returned by `search_docs` and the `$`/`%` formatting from tables verbatim. Whether a given model triggers the trap is visible in the `gen_ai.tool.call.arguments` attribute of each `execute_tool` span.
+- **Not reproduced: the latency win.** The hardened agent made more LLM calls on live follow-up turns (L2, L3: 4 vs 2), because compacting history drops earlier tool results, and `gpt-4o-mini` also re-ran `search_docs` every turn as the hardened prompt asks. With network round trips dominating, mean latency rose 15.1% in repeat 1 (18.6% on the 3-repeat means). The -65.4% latency in the $0 benchmark comes from the simulator's token-proportional delay.
+- **A quality trade-off surfaced by the traces.** On L4 (repeat 1) the hardened agent read the incident *Root Cause* and *Summary* sections, saw "18,400 requests" and "37 minutes", but answered with the 6.4% HTTP 503 rate instead of computing ≈497 failed requests per minute. It was correct on repeat 3 (4/5, 4/5, 5/5 across repeats). The span tree shows exactly which sections were read, which is how this gap was found.
+- **Prompt caching favored the baseline on cost.** The baseline re-sent a long system prompt and full documents, so OpenAI cached 9,856 of its 18,897 input tokens (billed at half price); the hardened run had 0 cached tokens. Cost therefore fell less (-25.7%) than input tokens (-47.4%).
+
+**Sentry trace IDs.** No `SENTRY_DSN` was configured for the committed run, so the live spans were captured locally (`results/live_openai_baseline_traces*.json`, `results/live_openai_fixed_traces*.json`). All captured spans share the process trace ID `3b28ab782a964cf2aa5efaa4853c05d8`; each agent run is identified by its `invoke_agent` span ID (table above). With `--send-to-sentry`, the same IDs are the ones Sentry stores.
 
 ---
 
@@ -175,14 +239,17 @@ python run_demo.py --mode both
 ├── assets/               # cover.png, architecture.png, benchmark_results.png (generated by scripts/make_visuals.py)
 ├── docs_corpus/          # 6 technical Markdown documents (architecture, pricing, SLOs, incident, security, rate limits)
 ├── scripts/
-│   └── make_visuals.py   # Builds the PNG visuals from results/*.json (no hard-coded metrics)
+│   ├── make_visuals.py   # Builds the PNG visuals from results/*.json (no hard-coded metrics)
+│   └── make_live_visual.py  # Builds assets/live_openai_validation.png from results/live_openai_benchmark.json
 ├── src/
 │   ├── tracing.py        # Sentry SDK 3.x manual GenAI spans + LocalCaptureTransport
 │   ├── tools.py          # search_docs, read_doc, calculate (baseline buggy vs fixed)
-│   ├── llm.py            # OpenAI-compatible client (Ollama/free APIs) + deterministic local simulator
+│   ├── llm.py            # Deterministic local simulator + OpenAI-compatible client (Ollama) + live OpenAI SDK backend
 │   └── agent.py          # Multi-turn LocalResearchAgent loop
 ├── tests/                # pytest suite verifying tools, agent loop, and Sentry span attributes
 ├── run_demo.py           # CLI demo for single/multi-turn runs
+├── live_openai_benchmark.py  # Live gpt-4o-mini validation (optional, needs OPENAI_API_KEY)
+├── requirements-live.txt # requirements.txt + openai SDK
 ├── benchmark.py          # End-to-end benchmark + Sentry span aggregator + PNG chart generator
 └── results/              # Benchmark JSON outputs, captured Sentry envelopes, comparison chart, Sentry UI screenshots
 ```

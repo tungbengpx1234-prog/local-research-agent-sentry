@@ -63,6 +63,8 @@ class AgentResult:
     input_tokens: int
     output_tokens: int
     conversation_id: str | None = None
+    trace_id: str | None = None
+    agent_span_id: str | None = None
 
 
 class LocalResearchAgent:
@@ -119,6 +121,8 @@ class LocalResearchAgent:
         total_in = 0
         total_out = 0
         final_answer = ""
+        trace_id: str | None = None
+        agent_span_id: str | None = None
 
         with start_agent_span(
             agent_name=self.agent_name,
@@ -222,6 +226,8 @@ class LocalResearchAgent:
             agent_span.set_attribute("gen_ai.usage.input_tokens", total_in)
             agent_span.set_attribute("gen_ai.usage.output_tokens", total_out)
             agent_span.set_attribute("gen_ai.usage.total_tokens", total_in + total_out)
+            trace_id = str(getattr(agent_span, "trace_id", "")) or None
+            agent_span_id = str(getattr(agent_span, "span_id", "")) or None
 
         result = AgentResult(
             answer=final_answer,
@@ -231,5 +237,7 @@ class LocalResearchAgent:
             input_tokens=total_in,
             output_tokens=total_out,
             conversation_id=conversation_id,
+            trace_id=trace_id,
+            agent_span_id=agent_span_id,
         )
         return result, messages

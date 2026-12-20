@@ -1,4 +1,5 @@
-"""LLM backends: OpenAI-compatible HTTP client (Ollama/Groq/etc.) & Deterministic local replay."""
+"""LLM backends: Deterministic local replay ($0 default), OpenAI-compatible HTTP client (Ollama/Groq/etc.),
+and the live OpenAI SDK backend (gpt-4o-mini) used by live_openai_benchmark.py."""
 
 from __future__ import annotations
 
@@ -379,8 +380,139 @@ class DeterministicLocalLLM(BaseLLM):
         )
 
 
+class OpenAIChatLLM(BaseLLM):
+    """Live OpenAI backend using the official ``openai`` Python SDK (Chat Completions + tool calling).
+
+    Token counts come from the API's ``usage`` object (real billed tokens), never from an estimator.
+    The ``openai`` package is imported lazily so the $0 deterministic mode never needs it.
+    """
+
+    def __init__(
+        self,
+        model: str | None = None,
+        max_output_tokens: int = 400,
+        temperature: float = 0.0,
+        client: Any | None = None,
+        timeout_s: float = 60.0,
+    ) -> None:
+        self.model = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+        self.provider = "openai"
+        self.max_output_tokens = max_output_tokens
+        self.temperature = temperature
+        self.timeout_s = timeout_s
+        self._client = client
+        self.call_log: list[dict[str, Any]] = []
+
+    @property
+    def client(self) -> Any:
+        if self._client is None:
+            from openai import OpenAI  # lazy import: optional dependency for live mode only
+
+            # Reads OPENAI_API_KEY from the environment; the key is never logged or stored.
+            self._client = OpenAI(timeout=self.timeout_s, max_retries=2)
+        return self._client
+
+    @staticmethod
+    def to_openai_messages(system_prompt: str, messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        api_messages: list[dict[str, Any]] = [{"role": "system", "content": system_prompt}]
+        for m in messages:
+            if m["role"] == "assistant" and m.get("tool_calls"):
+                api_messages.append(
+                    {
+                        "role": "assistant",
+                        "content": m.get("content") or None,
+                        "tool_calls": [
+                            {
+                                "id": tc["id"],
+                                "type": "function",
+                                "function": {"name": tc["name"], "arguments": json.dumps(tc["arguments"])},
+                            }
+                            for tc in m["tool_calls"]
+                        ],
+                    }
+                )
+            elif m["role"] == "tool":
+                api_messages.append(
+                    {"role": "tool", "tool_call_id": m["tool_call_id"], "content": str(m["content"])}
+                )
+            else:
+                api_messages.append({"role": m["role"], "content": str(m.get("content", ""))})
+        return api_messages
+
+    def chat(
+        self,
+        system_prompt: str,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]],
+    ) -> LLMResponse:
+        api_messages = self.to_openai_messages(system_prompt, messages)
+        openai_tools = [
+            {
+                "type": "function",
+                "function": {"name": t["name"], "description": t["description"], "parameters": t["parameters"]},
+            }
+            for t in tools
+        ]
+
+        t0 = time.perf_counter()
+        completion = self.client.chat.completions.create(
+            model=self.model,
+            messages=api_messages,
+            tools=openai_tools,
+            tool_choice="auto",
+            temperature=self.temperature,
+            max_tokens=self.max_output_tokens,
+        )
+        latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+
+        choice = completion.choices[0]
+        msg = choice.message
+        parsed_calls: list[dict[str, Any]] = []
+        for tc in msg.tool_calls or []:
+            raw_args = tc.function.arguments or "{}"
+            try:
+                args = json.loads(raw_args)
+            except json.JSONDecodeError:
+                args = {"_raw_arguments": raw_args}
+            if not isinstance(args, dict):
+                args = {"_raw_arguments": raw_args}
+            parsed_calls.append({"id": tc.id, "name": tc.function.name, "arguments": args})
+
+        usage = completion.usage
+        in_tok = int(getattr(usage, "prompt_tokens", 0) or 0)
+        out_tok = int(getattr(usage, "completion_tokens", 0) or 0)
+        details = getattr(usage, "prompt_tokens_details", None)
+        cached = int(getattr(details, "cached_tokens", 0) or 0) if details is not None else 0
+
+        self.call_log.append(
+            {
+                "response_id": completion.id,
+                "response_model": completion.model,
+                "system_fingerprint": getattr(completion, "system_fingerprint", None),
+                "input_tokens": in_tok,
+                "cached_input_tokens": cached,
+                "output_tokens": out_tok,
+                "finish_reason": choice.finish_reason,
+                "api_latency_ms": latency_ms,
+            }
+        )
+
+        return LLMResponse(
+            model=completion.model or self.model,
+            provider=self.provider,
+            response_id=completion.id,
+            content=msg.content,
+            tool_calls=parsed_calls,
+            finish_reason=choice.finish_reason or ("tool_calls" if parsed_calls else "stop"),
+            input_tokens=in_tok,
+            output_tokens=out_tok,
+        )
+
+
 def build_llm(simulate_latency: bool = True) -> BaseLLM:
     backend = os.getenv("LLM_BACKEND", "deterministic").strip().lower()
     if backend == "openai_compat":
         return OpenAICompatLLM()
+    if backend == "openai":
+        return OpenAIChatLLM()
     return DeterministicLocalLLM(simulate_latency=simulate_latency)
