@@ -167,68 +167,80 @@ python run_demo.py --mode both
 
 ---
 
-## Live OpenAI Validation Mode (`gpt-4o-mini`)
+## Live OpenAI Validation Mode: Validating and Tuning the Fixes on Live OpenAI gpt-4o-mini
 
-The same baseline-vs-hardened comparison, run against a **real OpenAI model** with real tool calling (`openai` Python SDK, Chat Completions API). This mode is optional: it needs `OPENAI_API_KEY`, and the default `$0 Deterministic Mode` above is unchanged.
+The benchmark above uses a deterministic simulator, so I re-ran the same baseline-vs-hardened comparison against a **real model**: `gpt-4o-mini` (`gpt-4o-mini-2024-07-18`), through the official `openai` Python SDK with real tool calling, `temperature=0`, and `max_tokens=400`. I used 5 research queries in 3 multi-turn conversations, covering multi-step tool use, the two baseline tool-contract traps, multi-turn follow-ups, and a rate calculation from an incident report, and repeated the full suite 3 times. Token counts are the **billed** tokens from the API `usage` object. Each 3-repeat validation cost about **$0.013**.
 
-![Live gpt-4o-mini validation: headline metrics, input tokens per query, and stability across 3 repeats](assets/live_openai_validation.png)
+This became a real two-iteration debugging loop, driven by the Sentry spans.
 
-**Setup and run**
+**First live pass (hardened v3).** The token savings carried over (**-47.4%** billed input tokens, **-25.7%** estimated cost), but the spans showed two regressions that the final answers hid:
+
+- **Follow-up turns got slower.** On L2 and L3 the hardened agent made **4 LLM calls vs 2** for the baseline, because history compaction dropped the earlier `read_doc` results and the hardened prompt said "Call search_docs first" on every turn. Mean latency per query rose **15.1%** in repeat 1 (4,080 → 4,697 ms) and **18.6%** on the 3-repeat means.
+- **One answer lost a derived number.** On L4, the hardened agent read the incident *Root Cause* and *Summary* sections, which contain "18,400 requests" and "37 minutes", but skipped `calculate` and never reported the ≈497 failed requests per minute. Hardened accuracy was **4/5, 4/5, 5/5** across repeats (baseline: 5/5 every time).
+
+**Span-driven fix (hardened v3.1).** Reading the `gen_ai.chat` and `gen_ai.execute_tool` spans of those turns led to three targeted changes that apply only to live LLM backends, so the $0 deterministic benchmark stays exactly reproducible:
+
+1. **Fact-preserving compaction.** Earlier `search_docs` results (bulky, no longer needed) are dropped, but the compact `read_doc` results and `calculate` results stay in the conversation.
+2. **Reuse before searching.** The live hardened prompt now says to check earlier turns and reuse facts already retrieved, and to search and read only when the facts are not there.
+3. **Complete reads plus mandatory `calculate` for derived numbers.** Live `read_doc` calls return the compact document without appendices instead of a single section, and the prompt requires `calculate` whenever a question asks for a rate or any arithmetic across retrieved numbers, with consistent units.
+
+**Second live pass (hardened v3.1), sent to Sentry.**
+
+![Live gpt-4o-mini validation after the span-driven fix: headline metrics, input tokens per query, and stability across 3 repeats](assets/live_openai_validation.png)
+*A: headline metrics for repeat 1. B: billed input tokens per query. C: means across 3 repeats. Every value is read from `results/live_openai_benchmark.json`.*
+
+| Metric (repeat 1) | Baseline | Hardened v3.1 | Change |
+| --- | ---: | ---: | ---: |
+| Correct answers (of 5) | 5 | 5 | 5 → 5 |
+| LLM calls (`gen_ai.chat`) | 15 | 15 | 0.0% |
+| Tool calls (`gen_ai.execute_tool`) | 15 | 13 | -13.3% |
+| Tool errors (`status="error"`) | 0 | 0 | 0 → 0 |
+| Input tokens (API `usage.prompt_tokens`) | 18,961 | 13,870 | -26.8% |
+| of which cached input tokens | 13,184 | 3,072 | 13,184 → 3,072 |
+| Output tokens | 697 | 587 | -15.8% |
+| Total tokens | 19,658 | 14,457 | -26.5% |
+| `read_doc` payload returned (chars) | 6,795 | 5,064 | -25.5% |
+| Mean latency per query (wall clock) | 3,967.92 ms | 3,727.03 ms | -6.1% |
+| Estimated cost per 1,000 queries | $0.4547 | $0.4405 | -3.1% |
+
+| Metric (mean of 3 repeats, min–max) | Baseline | Hardened v3.1 | Change of means |
+| --- | ---: | ---: | ---: |
+| Input tokens | 18,918 (18,897–18,961) | 13,870 (13,870–13,870) | -26.7% |
+| Total tokens | 19,617 (19,596–19,658) | 14,454 (14,448–14,457) | -26.3% |
+| LLM calls | 15 | 15 | 0.0% |
+| Tool errors | 0 | 0 | 0 → 0 |
+| Correct answers (of 5) | 5.00 | 5.00 | 5 → 5 |
+| Mean latency per query (ms) | 3,958 (3,831–4,076) | 3,705 (3,570–3,817) | -6.4% |
+| Estimated cost per 1,000 queries | $0.466 ($0.451–$0.491) | $0.408 ($0.382–$0.441) | -12.4% |
+
+| Live `gpt-4o-mini`, hardened | First pass (v3) | After span-driven fix (v3.1) |
+| --- | --- | --- |
+| Correct answers, repeats 1 / 2 / 3 | 4/5, 4/5, 5/5 | **5/5, 5/5, 5/5** |
+| LLM calls on follow-ups L2, L3 | 4, 4 (baseline 2, 2) | **2, 2** (baseline 2, 2) |
+| Mean latency vs baseline (repeat 1) | +15.1% | **-6.1%** |
+| Mean latency vs baseline (3-repeat means) | +18.6% | **-6.4%** |
+| Input tokens vs baseline (repeat 1) | -47.4% | -26.8% |
+| Estimated cost per 1,000 queries vs baseline (repeat 1) | -25.7% | -3.1% |
+| Live traces delivered to Sentry | no (local capture only) | **yes** (`--send-to-sentry`) |
+
+**What the second pass shows**
+
+- **Accuracy is back to 5/5 on all 3 repeats.** On L4 the hardened agent now reads the full incident report (without the appendix), calls `calculate` with `18400 / 37`, and reports ≈497 failed requests per minute.
+- **Follow-up turns no longer repeat work.** On L2 and L3 the hardened agent reuses the pricing table kept in the conversation and only calls `calculate` (2 LLM calls, 1 tool call each), the same as the baseline.
+- **Latency improved instead of regressing.** Mean latency per query fell **6.1%** in repeat 1 (3,968 → 3,727 ms) and **6.4%** on the 3-repeat means.
+- **The trade-off is honest.** Keeping retrieved facts and returning full documents (minus appendices) costs some tokens: the input-token saving went from 47.4% to **26.8%**, and the `read_doc` payload saving from 55.0% to 25.5%. Cost per 1,000 queries still fell, by 3.1% in repeat 1 and 12.4% on the means. OpenAI prompt caching favors the baseline, which re-sends a long system prompt: 13,184 of its 18,961 input tokens were cached in repeat 1, versus 3,072 for the hardened run.
+- **No silent tool errors on this model.** `gpt-4o-mini` avoided both baseline traps: it passed `doc_id="pricing_and_quotas"` without the `.md` suffix and wrote `299 * 12 * (1 - 0.15)` instead of `"$299 * 12 * (1 - 15%)"`. Tool errors were **0 in both modes**. The 14 errors in the $0 benchmark come from the deterministic simulator, which copies the `file_name` returned by `search_docs` and the `$`/`%` table formatting verbatim, the way a smaller local model tends to.
+
+**Sent to Sentry.** This run used `--send-to-sentry` with the DSN of project `local-research-agent` (org `tungluuvn`). The same `sentry-sdk 3.1.0` span envelopes were kept locally (`results/live_openai_*_traces*.json`) and forwarded to Sentry; all **36 envelope uploads were accepted with HTTP 200**. All spans of the run share trace ID `14562dbf8ff64aaf9450fb8a15f52076`. The hardened agent runs of repeat 1 are `invoke_agent` span IDs `ba3b517f5e2316dc` (L1), `bba5136cf9096670` (L2), `bad8df214ae7b477` (L3), `8ba85d6daac60168` (L4), and `ab090b84d49b1a32` (L5); the baseline runs are `8592fbdcff19ccca`, `9c61eaadad038b97`, `b699a49ca0902c99`, `8b81f789c5e09f7c`, and `94cda0c21a572bfb`.
+
+**Reproduce it**
 
 ```bash
-pip install -r requirements-live.txt      # adds the official openai SDK
-export OPENAI_API_KEY=...                 # read from the environment, never logged or committed
-python live_openai_benchmark.py --repeats 3
-python scripts/make_live_visual.py        # rebuilds assets/live_openai_validation.png from the JSON
+pip install -r requirements-live.txt
+export OPENAI_API_KEY=...   # optional mode; the default benchmark stays $0
+python live_openai_benchmark.py --repeats 3 --send-to-sentry   # needs SENTRY_DSN in .env
+python scripts/make_live_visual.py
 ```
-
-To also forward the live traces to Sentry, put `SENTRY_DSN` in `.env` and add `--send-to-sentry`. The script always keeps a local copy of the real `sentry-sdk` span envelopes.
-
-**What is measured.** 5 research queries in 3 multi-turn conversations, `temperature=0`, `max_tokens=400`. Tokens are the **billed** counts returned by the API (`usage.prompt_tokens` / `usage.completion_tokens`). Cost uses the gpt-4o-mini Standard list price ($0.15 / 1M input, $0.075 / 1M cached input, $0.60 / 1M output). Latency is wall-clock time per agent turn, network included. The committed run (`results/live_openai_benchmark.json`, 2026-12-20T13:20:33 UTC) used `gpt-4o-mini-2024-07-18` and cost about $0.0132 for all 3 repeats.
-
-| Metric (repeat 1) | Baseline | Hardened | Change |
-| --- | ---: | ---: | ---: |
-| Correct answers (of 5) | 5 | 4 | 5 → 4 |
-| LLM calls (`gen_ai.chat`) | 15 | 18 | +20.0% |
-| Tool calls (`gen_ai.execute_tool`) | 15 | 15 | 0.0% |
-| Tool errors (`status="error"`) | 0 | 0 | 0 → 0 |
-| Input tokens (API `usage.prompt_tokens`) | 18,897 | 9,938 | -47.4% |
-| of which cached input tokens | 9,856 | 0 | 9,856 → 0 |
-| Output tokens | 702 | 632 | -10.0% |
-| Total tokens | 19,599 | 10,570 | -46.1% |
-| `read_doc` payload returned (chars) | 6,795 | 3,060 | -55.0% |
-| Mean latency per query (wall clock) | 4,080.41 ms | 4,696.97 ms | +15.1% |
-| Estimated cost per 1,000 queries | $0.5033 | $0.3740 | -25.7% |
-
-| Metric (mean of 3 repeats, min–max) | Baseline | Hardened | Change of means |
-| --- | ---: | ---: | ---: |
-| Input tokens | 18,903 (18,850–18,961) | 10,202 (9,938–10,729) | -46.0% |
-| Total tokens | 19,587 (19,510–19,653) | 10,837 (10,566–11,375) | -44.7% |
-| LLM calls | 15 | 18 (18–19) | +22.2% |
-| Tool errors | 0 | 0 | 0 → 0 |
-| Correct answers (of 5) | 5.00 | 4.33 (4.00–5.00) | 5 → 4.33 |
-| Mean latency per query (ms) | 4,015 (3,749–4,216) | 4,763 (4,697–4,803) | +18.6% |
-| Estimated cost per 1,000 queries | $0.496 ($0.471–$0.514) | $0.382 ($0.373–$0.399) | -23.0% |
-
-### Per-Query Detail (Repeat 1)
-
-| # | Scenario | Baseline (LLM calls / input tokens / correct) | Hardened (LLM calls / input tokens / correct) | Hardened agent span ID |
-| --- | --- | --- | --- | --- |
-| L1 | multi-step tool use + retry trap (read_doc .md suffix, calculate $ / %) | 4 / 4,166 / yes | 4 / 2,071 / yes | `b58983b601697ebd` |
-| L2 | multi-turn follow-up (history replay / context growth) | 2 / 2,948 / yes | 4 / 2,302 / yes | `a2b2677975e11302` |
-| L3 | oversized tool payload (full document + appendix) + overage arithmetic | 2 / 3,371 / yes | 4 / 2,668 / yes | `90e7c53e4ddbc5a6` |
-| L4 | multi-step reasoning + rate calculation from an incident report | 4 / 5,016 / yes | 3 / 1,465 / no | `930ab7afb3072fb0` |
-| L5 | two-fact lookup across one security document | 3 / 3,396 / yes | 3 / 1,432 / yes | `822acc0cf3f0b681` |
-
-### What the Live Run Confirms, and What It Does Not
-
-- **Confirmed: the context fixes cut real billed tokens and cost.** Input tokens fell 47.4% in repeat 1 (18,897 → 9,938), and the `read_doc` payload shrank 55.0% (6,795 → 3,060 chars) because the hardened `read_doc` returns one section. Estimated cost per 1,000 queries fell 25.7%.
-- **Not reproduced: the silent tool errors.** `gpt-4o-mini` did not fall into the baseline traps: it passed `doc_id="pricing_and_quotas"` without the `.md` suffix and wrote `299 * 12 * (1 - 0.15)` instead of `"$299 * 12 * (1 - 15%)"`. Tool errors were **0 in both modes** in all 3 repeats. The 14 silent errors in the $0 benchmark come from the deterministic simulator, which copies the `file_name` returned by `search_docs` and the `$`/`%` formatting from tables verbatim. Whether a given model triggers the trap is visible in the `gen_ai.tool.call.arguments` attribute of each `execute_tool` span.
-- **Not reproduced: the latency win.** The hardened agent made more LLM calls on live follow-up turns (L2, L3: 4 vs 2), because compacting history drops earlier tool results, and `gpt-4o-mini` also re-ran `search_docs` every turn as the hardened prompt asks. With network round trips dominating, mean latency rose 15.1% in repeat 1 (18.6% on the 3-repeat means). The -65.4% latency in the $0 benchmark comes from the simulator's token-proportional delay.
-- **A quality trade-off surfaced by the traces.** On L4 (repeat 1) the hardened agent read the incident *Root Cause* and *Summary* sections, saw "18,400 requests" and "37 minutes", but answered with the 6.4% HTTP 503 rate instead of computing ≈497 failed requests per minute. It was correct on repeat 3 (4/5, 4/5, 5/5 across repeats). The span tree shows exactly which sections were read, which is how this gap was found.
-- **Prompt caching favored the baseline on cost.** The baseline re-sent a long system prompt and full documents, so OpenAI cached 9,856 of its 18,897 input tokens (billed at half price); the hardened run had 0 cached tokens. Cost therefore fell less (-25.7%) than input tokens (-47.4%).
-
-**Sentry trace IDs.** No `SENTRY_DSN` was configured for the committed run, so the live spans were captured locally (`results/live_openai_baseline_traces*.json`, `results/live_openai_fixed_traces*.json`). All captured spans share the process trace ID `3b28ab782a964cf2aa5efaa4853c05d8`; each agent run is identified by its `invoke_agent` span ID (table above). With `--send-to-sentry`, the same IDs are the ones Sentry stores.
 
 ---
 

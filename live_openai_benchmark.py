@@ -128,13 +128,17 @@ def init_live_tracing(send_to_sentry: bool) -> tuple[LocalCaptureTransport, bool
     if send_to_sentry and dsn:
         holder: dict[str, TeeCaptureTransport] = {}
 
-        def factory(options: dict[str, Any]) -> TeeCaptureTransport:
-            holder["t"] = TeeCaptureTransport(options)
-            return holder["t"]
+        # sentry-sdk only accepts a Transport instance or a Transport subclass here (a plain
+        # factory function is ignored and the SDK falls back to local-only behaviour), so pass
+        # a subclass and keep the instance it creates.
+        class _Tee(TeeCaptureTransport):
+            def __init__(self, options: dict[str, Any]) -> None:
+                super().__init__(options)
+                holder["t"] = self
 
         sentry_sdk.init(
             dsn=dsn,
-            transport=factory,
+            transport=_Tee,
             default_integrations=False,
             environment=os.getenv("SENTRY_ENVIRONMENT", "live-openai-validation"),
             traces_sample_rate=1.0,
@@ -289,6 +293,17 @@ def pct_change(before: float, after: float) -> float:
     return round(((after - before) / before) * 100.0, 1)
 
 
+def _redact_public_key(envelopes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """When traces are forwarded to SENTRY_DSN, envelope trace headers carry the DSN public key.
+    Replace it before writing local trace files so no DSN component is ever committed."""
+    cleaned = json.loads(json.dumps(envelopes))
+    for env in cleaned:
+        trace = env.get("headers", {}).get("trace")
+        if isinstance(trace, dict) and "public_key" in trace:
+            trace["public_key"] = "<redacted>"
+    return cleaned
+
+
 def main() -> None:
     load_dotenv()
     parser = argparse.ArgumentParser(description="Live gpt-4o-mini validation of baseline vs hardened agent")
@@ -388,7 +403,7 @@ def main() -> None:
         suffix = "" if i == 1 else f"_repeat{i}"
         for mode in ("baseline", "fixed"):
             (RESULTS_DIR / f"live_openai_{mode}_traces{suffix}.json").write_text(
-                json.dumps(run[mode]["envelopes"], indent=2), encoding="utf-8")
+                json.dumps(_redact_public_key(run[mode]["envelopes"]), indent=2), encoding="utf-8")
 
     print("=== LIVE OPENAI COMPARISON ===")
     print(json.dumps(comparison, indent=2))

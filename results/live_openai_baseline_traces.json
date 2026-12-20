@@ -1,12 +1,14 @@
 [
   {
     "headers": {
-      "sent_at": "2026-12-20T13:18:26.357286Z",
+      "sent_at": "2026-12-20T13:48:23.862948Z",
       "trace": {
-        "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-        "sample_rand": "0.118091",
+        "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+        "sample_rand": "0.847417",
         "environment": "live-openai-validation",
-        "release": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+        "release": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
+        "public_key": "<redacted>",
+        "org_id": "4512625872601088",
         "transaction": "invoke_agent Local Research Agent (baseline)",
         "sample_rate": "1.0",
         "sampled": "true"
@@ -23,14 +25,14 @@
           "version": 2,
           "items": [
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "b2dd7072460cb445",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "bb206a7ac139b7e3",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772702.272036,
-              "end_timestamp": 1797772703.472253,
-              "parent_span_id": "8efa6a31eda1add1",
+              "start_timestamp": 1797774499.837879,
+              "end_timestamp": 1797774500.693801,
+              "parent_span_id": "8592fbdcff19ccca",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -77,7 +79,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -89,7 +91,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB5qroZwUHAGzVoHlgdNzrSqZxGE",
+                  "value": "chatcmpl-ExBYqIpBRorRuNQ3keTXXEjx3kfzJ",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -109,11 +111,11 @@
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "8efa6a31eda1add1",
+                  "value": "8592fbdcff19ccca",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -145,7 +147,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -159,14 +161,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "b37622e8f9cb5efe",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "bc14c8413ae39c18",
               "name": "execute_tool search_docs",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772703.473058,
-              "end_timestamp": 1797772703.474676,
-              "parent_span_id": "8efa6a31eda1add1",
+              "start_timestamp": 1797774500.694235,
+              "end_timestamp": 1797774500.695515,
+              "parent_span_id": "8592fbdcff19ccca",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -205,7 +207,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -217,7 +219,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "8efa6a31eda1add1",
+                  "value": "8592fbdcff19ccca",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -249,7 +251,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -263,14 +265,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "bbade3bb73a4dcf0",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "b0da46e26178368e",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772703.474874,
-              "end_timestamp": 1797772704.332108,
-              "parent_span_id": "8efa6a31eda1add1",
+              "start_timestamp": 1797774500.695665,
+              "end_timestamp": 1797774501.598466,
+              "parent_span_id": "8592fbdcff19ccca",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -309,7 +311,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -317,7 +319,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -329,7 +331,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB5rHVf7S1m7G8wYfniWVcrgPjZv",
+                  "value": "chatcmpl-ExBYq60C08YMlMC6TF2VYgTd2chjB",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -349,11 +351,11 @@
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "8efa6a31eda1add1",
+                  "value": "8592fbdcff19ccca",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -385,7 +387,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -399,14 +401,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "98a3fd0f5b7c364d",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "91dbc991186e0aec",
               "name": "execute_tool read_doc",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772704.332341,
-              "end_timestamp": 1797772704.332609,
-              "parent_span_id": "8efa6a31eda1add1",
+              "start_timestamp": 1797774501.598674,
+              "end_timestamp": 1797774501.598873,
+              "parent_span_id": "8592fbdcff19ccca",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -445,7 +447,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -457,7 +459,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "8efa6a31eda1add1",
+                  "value": "8592fbdcff19ccca",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -489,7 +491,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -503,14 +505,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "8b88dddddbd9216d",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "ac12b688ae0a61e3",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772704.332729,
-              "end_timestamp": 1797772705.307531,
-              "parent_span_id": "8efa6a31eda1add1",
+              "start_timestamp": 1797774501.598984,
+              "end_timestamp": 1797774502.822092,
+              "parent_span_id": "8592fbdcff19ccca",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -549,7 +551,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -557,7 +559,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -569,7 +571,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB5sLMz00KeIAwtAJgM9aqTOGhqk",
+                  "value": "chatcmpl-ExBYsQlCeNL2xRBTGozlL9Ogq2mYH",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -589,11 +591,11 @@
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "8efa6a31eda1add1",
+                  "value": "8592fbdcff19ccca",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -625,7 +627,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -639,14 +641,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "be46156730ffe548",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "a9f86cf68d015f2a",
               "name": "execute_tool calculate",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772705.307777,
-              "end_timestamp": 1797772705.307941,
-              "parent_span_id": "8efa6a31eda1add1",
+              "start_timestamp": 1797774502.82229,
+              "end_timestamp": 1797774502.822476,
+              "parent_span_id": "8592fbdcff19ccca",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -685,7 +687,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -697,7 +699,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "8efa6a31eda1add1",
+                  "value": "8592fbdcff19ccca",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -729,7 +731,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -743,14 +745,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "85121459905b8838",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "83fb394ebaf27c6b",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772705.308065,
-              "end_timestamp": 1797772706.354819,
-              "parent_span_id": "8efa6a31eda1add1",
+              "start_timestamp": 1797774502.822643,
+              "end_timestamp": 1797774503.860826,
+              "parent_span_id": "8592fbdcff19ccca",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -789,7 +791,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -797,7 +799,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -809,7 +811,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB5thkBhnb3wBBKGbXFRNZVwWxsL",
+                  "value": "chatcmpl-ExBYsYsh3DjSUVgZ9nVS3GnR2Dhtl",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -833,7 +835,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "8efa6a31eda1add1",
+                  "value": "8592fbdcff19ccca",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -865,7 +867,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -879,13 +881,13 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "8efa6a31eda1add1",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "8592fbdcff19ccca",
               "name": "invoke_agent Local Research Agent (baseline)",
               "status": "ok",
               "is_segment": true,
-              "start_timestamp": 1797772702.271844,
-              "end_timestamp": 1797772706.354943,
+              "start_timestamp": 1797774499.837711,
+              "end_timestamp": 1797774503.860969,
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -928,7 +930,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -943,7 +945,8 @@
                   "value": [
                     "live_openai_benchmark.py",
                     "--repeats",
-                    "3"
+                    "3",
+                    "--send-to-sentry"
                   ],
                   "type": "array"
                 },
@@ -972,7 +975,7 @@
                   "type": "integer"
                 },
                 "sentry.segment.id": {
-                  "value": "8efa6a31eda1add1",
+                  "value": "8592fbdcff19ccca",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -1004,7 +1007,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -1024,12 +1027,14 @@
   },
   {
     "headers": {
-      "sent_at": "2026-12-20T13:18:29.277264Z",
+      "sent_at": "2026-12-20T13:48:26.377560Z",
       "trace": {
-        "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-        "sample_rand": "0.118091",
+        "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+        "sample_rand": "0.847417",
         "environment": "live-openai-validation",
-        "release": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+        "release": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
+        "public_key": "<redacted>",
+        "org_id": "4512625872601088",
         "transaction": "invoke_agent Local Research Agent (baseline)",
         "sample_rate": "1.0",
         "sampled": "true"
@@ -1046,14 +1051,14 @@
           "version": 2,
           "items": [
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "856e327d395ca657",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "9bbd5eff25460b5f",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772706.355661,
-              "end_timestamp": 1797772707.826348,
-              "parent_span_id": "a511f2048be44c02",
+              "start_timestamp": 1797774503.861562,
+              "end_timestamp": 1797774505.009019,
+              "parent_span_id": "9c61eaadad038b97",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -1092,7 +1097,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -1100,7 +1105,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -1112,7 +1117,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB5uEtpQnQWiFGRQtMUdwhDFVJRJ",
+                  "value": "chatcmpl-ExBYuyJ2FEftY5j6cmsldHy2yHpPJ",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -1132,11 +1137,11 @@
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_TkORuLmF4QvZYWH54OZ36ZPX\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"1499 * 12 * (1 - 0.15)\"}}, {\"type\": \"tool_call\", \"id\": \"call_TDVaTpfv2MbLV6di8RFnxqJ1\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Enterprise plan pricing\"}}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_meRC9fGN1TmGSLG9OandZxOC\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"1499 * 12 * (1 - 0.15)\"}}, {\"type\": \"tool_call\", \"id\": \"call_wzI3PZPMKFff9GROdekSnb8X\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Enterprise plan pricing\"}}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "a511f2048be44c02",
+                  "value": "9c61eaadad038b97",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -1168,7 +1173,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -1182,14 +1187,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "8a8218f1be9ba798",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "a3310eaa7a566f8e",
               "name": "execute_tool calculate",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772707.826548,
-              "end_timestamp": 1797772707.826645,
-              "parent_span_id": "a511f2048be44c02",
+              "start_timestamp": 1797774505.009265,
+              "end_timestamp": 1797774505.009423,
+              "parent_span_id": "9c61eaadad038b97",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -1228,7 +1233,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -1240,7 +1245,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "a511f2048be44c02",
+                  "value": "9c61eaadad038b97",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -1272,7 +1277,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -1286,14 +1291,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "8cc85e724177154b",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "84a65212f1b50508",
               "name": "execute_tool search_docs",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772707.826707,
-              "end_timestamp": 1797772707.827778,
-              "parent_span_id": "a511f2048be44c02",
+              "start_timestamp": 1797774505.009512,
+              "end_timestamp": 1797774505.010904,
+              "parent_span_id": "9c61eaadad038b97",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -1332,7 +1337,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -1344,7 +1349,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "a511f2048be44c02",
+                  "value": "9c61eaadad038b97",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -1376,7 +1381,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -1390,14 +1395,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "a88f693e2fb0ad78",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "b74debe9e7b8d3a3",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772707.827911,
-              "end_timestamp": 1797772709.275061,
-              "parent_span_id": "a511f2048be44c02",
+              "start_timestamp": 1797774505.011098,
+              "end_timestamp": 1797774506.375465,
+              "parent_span_id": "9c61eaadad038b97",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -1436,7 +1441,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_TkORuLmF4QvZYWH54OZ36ZPX\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"1499 * 12 * (1 - 0.15)\"}}, {\"type\": \"tool_call\", \"id\": \"call_TDVaTpfv2MbLV6di8RFnxqJ1\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Enterprise plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_TkORuLmF4QvZYWH54OZ36ZPX\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"result\\\": 15289.8}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_TDVaTpfv2MbLV6di8RFnxqJ1\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Enterprise plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_meRC9fGN1TmGSLG9OandZxOC\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"1499 * 12 * (1 - 0.15)\"}}, {\"type\": \"tool_call\", \"id\": \"call_wzI3PZPMKFff9GROdekSnb8X\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Enterprise plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_meRC9fGN1TmGSLG9OandZxOC\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"result\\\": 15289.8}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_wzI3PZPMKFff9GROdekSnb8X\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Enterprise plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -1444,7 +1449,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -1456,7 +1461,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB5wsVHNiv1D4OeEhS7UvRS3V2Lk",
+                  "value": "chatcmpl-ExBYvGWlZo7sunOShVLDVmCrTMcWx",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -1480,7 +1485,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "a511f2048be44c02",
+                  "value": "9c61eaadad038b97",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -1512,7 +1517,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -1526,13 +1531,13 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "a511f2048be44c02",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "9c61eaadad038b97",
               "name": "invoke_agent Local Research Agent (baseline)",
               "status": "ok",
               "is_segment": true,
-              "start_timestamp": 1797772706.355516,
-              "end_timestamp": 1797772709.275198,
+              "start_timestamp": 1797774503.861428,
+              "end_timestamp": 1797774506.375594,
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -1567,7 +1572,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -1575,7 +1580,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -1590,7 +1595,8 @@
                   "value": [
                     "live_openai_benchmark.py",
                     "--repeats",
-                    "3"
+                    "3",
+                    "--send-to-sentry"
                   ],
                   "type": "array"
                 },
@@ -1619,7 +1625,7 @@
                   "type": "integer"
                 },
                 "sentry.segment.id": {
-                  "value": "a511f2048be44c02",
+                  "value": "9c61eaadad038b97",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -1651,7 +1657,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -1671,12 +1677,14 @@
   },
   {
     "headers": {
-      "sent_at": "2026-12-20T13:18:32.140660Z",
+      "sent_at": "2026-12-20T13:48:28.744548Z",
       "trace": {
-        "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-        "sample_rand": "0.118091",
+        "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+        "sample_rand": "0.847417",
         "environment": "live-openai-validation",
-        "release": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+        "release": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
+        "public_key": "<redacted>",
+        "org_id": "4512625872601088",
         "transaction": "invoke_agent Local Research Agent (baseline)",
         "sample_rate": "1.0",
         "sampled": "true"
@@ -1693,14 +1701,14 @@
           "version": 2,
           "items": [
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "9797428518a062ae",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "991f902c6f78ca21",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772709.275732,
-              "end_timestamp": 1797772710.743618,
-              "parent_span_id": "bb26d01cb76fb866",
+              "start_timestamp": 1797774506.376116,
+              "end_timestamp": 1797774507.661407,
+              "parent_span_id": "b699a49ca0902c99",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -1739,7 +1747,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_TkORuLmF4QvZYWH54OZ36ZPX\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"1499 * 12 * (1 - 0.15)\"}}, {\"type\": \"tool_call\", \"id\": \"call_TDVaTpfv2MbLV6di8RFnxqJ1\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Enterprise plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_TkORuLmF4QvZYWH54OZ36ZPX\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"result\\\": 15289.8}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_TDVaTpfv2MbLV6di8RFnxqJ1\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Enterprise plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Enterprise plan with the 15% annual prepaid discount is $15,289.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Calculate the total monthly cost on Starter if we use 50 million tokens (including overage).\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_meRC9fGN1TmGSLG9OandZxOC\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"1499 * 12 * (1 - 0.15)\"}}, {\"type\": \"tool_call\", \"id\": \"call_wzI3PZPMKFff9GROdekSnb8X\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Enterprise plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_meRC9fGN1TmGSLG9OandZxOC\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"result\\\": 15289.8}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_wzI3PZPMKFff9GROdekSnb8X\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Enterprise plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Enterprise plan with the 15% annual prepaid discount is $15,289.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Calculate the total monthly cost on Starter if we use 50 million tokens (including overage).\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -1747,7 +1755,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -1759,7 +1767,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB5xwK7gVSv7l5DFZ8a4UFTHQX26",
+                  "value": "chatcmpl-ExBYw2m4tZ750CcQmeFkpLSJteSZ9",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -1771,19 +1779,19 @@
                   "type": "integer"
                 },
                 "gen_ai.usage.output_tokens": {
-                  "value": 52,
+                  "value": 58,
                   "type": "integer"
                 },
                 "gen_ai.usage.total_tokens": {
-                  "value": 1677,
+                  "value": 1683,
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_st6XSNkDsMytaACKADWI4f9H\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"49\"}}, {\"type\": \"tool_call\", \"id\": \"call_mMVLxdMjTHmwajkAzbO9xB1M\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"(50 - 25) * 1.80\"}}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_qUS5PFt4SPK7Gy1VnY4yryID\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"49 + ((50 - 25) * 1.80)\"}}, {\"type\": \"tool_call\", \"id\": \"call_3eAEpEfXmHBwAa5WVIMneYBY\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Starter plan pricing\"}}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "bb26d01cb76fb866",
+                  "value": "b699a49ca0902c99",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -1815,7 +1823,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -1829,14 +1837,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "bc0e8c079d459268",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "ac552d6085c88503",
               "name": "execute_tool calculate",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772710.743777,
-              "end_timestamp": 1797772710.743844,
-              "parent_span_id": "bb26d01cb76fb866",
+              "start_timestamp": 1797774507.661617,
+              "end_timestamp": 1797774507.661749,
+              "parent_span_id": "b699a49ca0902c99",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -1867,7 +1875,7 @@
                   "type": "string"
                 },
                 "gen_ai.tool.call.arguments": {
-                  "value": "{\"expression\": \"49\"}",
+                  "value": "{\"expression\": \"49 + ((50 - 25) * 1.80)\"}",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -1875,7 +1883,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -1883,11 +1891,11 @@
                   "type": "string"
                 },
                 "gen_ai.tool.call.result": {
-                  "value": "{\"expression\": \"49\", \"normalized\": \"49\", \"result\": 49.0}",
+                  "value": "{\"expression\": \"49 + ((50 - 25) * 1.80)\", \"normalized\": \"49 + ((50 - 25) * 1.80)\", \"result\": 94.0}",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "bb26d01cb76fb866",
+                  "value": "b699a49ca0902c99",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -1919,7 +1927,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -1933,14 +1941,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "8e4381c7751dd5f1",
-              "name": "execute_tool calculate",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "9fb0f88373a85db7",
+              "name": "execute_tool search_docs",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772710.743902,
-              "end_timestamp": 1797772710.743943,
-              "parent_span_id": "bb26d01cb76fb866",
+              "start_timestamp": 1797774507.661816,
+              "end_timestamp": 1797774507.66286,
+              "parent_span_id": "b699a49ca0902c99",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -1963,15 +1971,15 @@
                   "type": "string"
                 },
                 "gen_ai.tool.name": {
-                  "value": "calculate",
+                  "value": "search_docs",
                   "type": "string"
                 },
                 "gen_ai.tool.description": {
-                  "value": "Evaluate a math expression.",
+                  "value": "Search local markdown docs by keyword.",
                   "type": "string"
                 },
                 "gen_ai.tool.call.arguments": {
-                  "value": "{\"expression\": \"(50 - 25) * 1.80\"}",
+                  "value": "{\"query\": \"Starter plan pricing\"}",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -1979,7 +1987,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -1987,11 +1995,11 @@
                   "type": "string"
                 },
                 "gen_ai.tool.call.result": {
-                  "value": "{\"expression\": \"(50 - 25) * 1.80\", \"normalized\": \"(50 - 25) * 1.80\", \"result\": 45.0}",
+                  "value": "{\"query\": \"Starter plan pricing\", \"results\": [{\"file_name\": \"pricing_and_quotas.md\", \"title\": \"NebulaCloud Pricing & Tenant Quotas\", \"score\": 22}, {\"file_name\": \"api_rate_limits.md\", \"title\": \"API Rate Limits & Backoff Guidelines\", \"score\": 4}]}",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "bb26d01cb76fb866",
+                  "value": "b699a49ca0902c99",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -2023,7 +2031,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -2037,14 +2045,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "8f4f5aef7ea933c6",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "a8dd44153ece145f",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772710.744061,
-              "end_timestamp": 1797772712.138529,
-              "parent_span_id": "bb26d01cb76fb866",
+              "start_timestamp": 1797774507.663017,
+              "end_timestamp": 1797774508.742708,
+              "parent_span_id": "b699a49ca0902c99",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -2083,7 +2091,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_TkORuLmF4QvZYWH54OZ36ZPX\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"1499 * 12 * (1 - 0.15)\"}}, {\"type\": \"tool_call\", \"id\": \"call_TDVaTpfv2MbLV6di8RFnxqJ1\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Enterprise plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_TkORuLmF4QvZYWH54OZ36ZPX\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"result\\\": 15289.8}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_TDVaTpfv2MbLV6di8RFnxqJ1\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Enterprise plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Enterprise plan with the 15% annual prepaid discount is $15,289.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Calculate the total monthly cost on Starter if we use 50 million tokens (including overage).\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_st6XSNkDsMytaACKADWI4f9H\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"49\"}}, {\"type\": \"tool_call\", \"id\": \"call_mMVLxdMjTHmwajkAzbO9xB1M\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"(50 - 25) * 1.80\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_st6XSNkDsMytaACKADWI4f9H\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"49\\\", \\\"normalized\\\": \\\"49\\\", \\\"result\\\": 49.0}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_mMVLxdMjTHmwajkAzbO9xB1M\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"(50 - 25) * 1.80\\\", \\\"normalized\\\": \\\"(50 - 25) * 1.80\\\", \\\"result\\\": 45.0}\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_meRC9fGN1TmGSLG9OandZxOC\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"1499 * 12 * (1 - 0.15)\"}}, {\"type\": \"tool_call\", \"id\": \"call_wzI3PZPMKFff9GROdekSnb8X\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Enterprise plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_meRC9fGN1TmGSLG9OandZxOC\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"result\\\": 15289.8}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_wzI3PZPMKFff9GROdekSnb8X\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Enterprise plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Enterprise plan with the 15% annual prepaid discount is $15,289.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Calculate the total monthly cost on Starter if we use 50 million tokens (including overage).\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_qUS5PFt4SPK7Gy1VnY4yryID\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"49 + ((50 - 25) * 1.80)\"}}, {\"type\": \"tool_call\", \"id\": \"call_3eAEpEfXmHBwAa5WVIMneYBY\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Starter plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_qUS5PFt4SPK7Gy1VnY4yryID\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"49 + ((50 - 25) * 1.80)\\\", \\\"normalized\\\": \\\"49 + ((50 - 25) * 1.80)\\\", \\\"result\\\": 94.0}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_3eAEpEfXmHBwAa5WVIMneYBY\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Starter plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 4}]}\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -2091,7 +2099,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -2103,7 +2111,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB5yHQpJrq3yYRRcshgj8zygztNM",
+                  "value": "chatcmpl-ExBYxg3zcrEz7fHbx0CQgXcye1KMW",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -2111,23 +2119,23 @@
                   "type": "string"
                 },
                 "gen_ai.usage.input_tokens": {
-                  "value": 1746,
+                  "value": 1810,
                   "type": "integer"
                 },
                 "gen_ai.usage.output_tokens": {
-                  "value": 47,
+                  "value": 34,
                   "type": "integer"
                 },
                 "gen_ai.usage.total_tokens": {
-                  "value": 1793,
+                  "value": 1844,
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The total monthly cost on the Starter plan for using 50 million tokens (including overage) is $94.00. This includes the base fee of $49.00 and an overage cost of $45.00.\"}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The total monthly cost on the Starter plan for using 50 million tokens (including overage) is $94.00. [pricing_and_quotas.md]\"}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "bb26d01cb76fb866",
+                  "value": "b699a49ca0902c99",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -2159,7 +2167,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -2173,13 +2181,13 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "bb26d01cb76fb866",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "b699a49ca0902c99",
               "name": "invoke_agent Local Research Agent (baseline)",
               "status": "ok",
               "is_segment": true,
-              "start_timestamp": 1797772709.275608,
-              "end_timestamp": 1797772712.138696,
+              "start_timestamp": 1797774506.375996,
+              "end_timestamp": 1797774508.742831,
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -2214,7 +2222,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_cW8wOoy2ELbZnsdi5wkmIjkA\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_bvAdPYMcijC8QFjak9C3c6zs\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_IhfCk68ylsES56Px8nBa92Lq\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_TkORuLmF4QvZYWH54OZ36ZPX\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"1499 * 12 * (1 - 0.15)\"}}, {\"type\": \"tool_call\", \"id\": \"call_TDVaTpfv2MbLV6di8RFnxqJ1\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Enterprise plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_TkORuLmF4QvZYWH54OZ36ZPX\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"result\\\": 15289.8}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_TDVaTpfv2MbLV6di8RFnxqJ1\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Enterprise plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Enterprise plan with the 15% annual prepaid discount is $15,289.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Calculate the total monthly cost on Starter if we use 50 million tokens (including overage).\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the annual cost of the Growth plan with the 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Growth plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_hr0eMiqck2k5O2OaMPsMHVzf\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Growth plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 22}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_PlqbiSGt9DouPQyq4vrLTa1r\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"299 * 12 * (1 - 0.15)\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_yJ19TNAKMtjqKVniTi3N5JK1\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"299 * 12 * (1 - 0.15)\\\", \\\"result\\\": 3049.8}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_meRC9fGN1TmGSLG9OandZxOC\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"1499 * 12 * (1 - 0.15)\"}}, {\"type\": \"tool_call\", \"id\": \"call_wzI3PZPMKFff9GROdekSnb8X\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"Enterprise plan pricing\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_meRC9fGN1TmGSLG9OandZxOC\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"normalized\\\": \\\"1499 * 12 * (1 - 0.15)\\\", \\\"result\\\": 15289.8}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_wzI3PZPMKFff9GROdekSnb8X\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"Enterprise plan pricing\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"api_rate_limits.md\\\", \\\"title\\\": \\\"API Rate Limits & Backoff Guidelines\\\", \\\"score\\\": 5}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The annual cost of the Enterprise plan with the 15% annual prepaid discount is $15,289.80. [pricing_and_quotas.md]\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Calculate the total monthly cost on Starter if we use 50 million tokens (including overage).\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -2222,7 +2230,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -2237,7 +2245,8 @@
                   "value": [
                     "live_openai_benchmark.py",
                     "--repeats",
-                    "3"
+                    "3",
+                    "--send-to-sentry"
                   ],
                   "type": "array"
                 },
@@ -2250,23 +2259,23 @@
                   "type": "string"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The total monthly cost on the Starter plan for using 50 million tokens (including overage) is $94.00. This includes the base fee of $49.00 and an overage cost of $45.00.\"}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The total monthly cost on the Starter plan for using 50 million tokens (including overage) is $94.00. [pricing_and_quotas.md]\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.usage.input_tokens": {
-                  "value": 3371,
+                  "value": 3435,
                   "type": "integer"
                 },
                 "gen_ai.usage.output_tokens": {
-                  "value": 99,
+                  "value": 92,
                   "type": "integer"
                 },
                 "gen_ai.usage.total_tokens": {
-                  "value": 3470,
+                  "value": 3527,
                   "type": "integer"
                 },
                 "sentry.segment.id": {
-                  "value": "bb26d01cb76fb866",
+                  "value": "b699a49ca0902c99",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -2298,7 +2307,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -2318,12 +2327,14 @@
   },
   {
     "headers": {
-      "sent_at": "2026-12-20T13:18:37.599535Z",
+      "sent_at": "2026-12-20T13:48:34.026356Z",
       "trace": {
-        "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-        "sample_rand": "0.118091",
+        "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+        "sample_rand": "0.847417",
         "environment": "live-openai-validation",
-        "release": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+        "release": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
+        "public_key": "<redacted>",
+        "org_id": "4512625872601088",
         "transaction": "invoke_agent Local Research Agent (baseline)",
         "sample_rate": "1.0",
         "sampled": "true"
@@ -2340,14 +2351,14 @@
           "version": 2,
           "items": [
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "a1de326863f8c73d",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "9616cbc0fb5c79b3",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772712.139344,
-              "end_timestamp": 1797772713.034633,
-              "parent_span_id": "9013600873683f06",
+              "start_timestamp": 1797774508.743337,
+              "end_timestamp": 1797774510.335207,
+              "parent_span_id": "8b81f789c5e09f7c",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -2394,7 +2405,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -2406,7 +2417,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB60u6g6ecPSrkhD1sbxHcXzuYds",
+                  "value": "chatcmpl-ExBYyzUT4XTLpUCTOLaov342s2Miq",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -2426,11 +2437,11 @@
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_w2DM2CdgFTi6RF1oO3pAWr5m\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"November 2026 incident\"}}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_rywae8iDkdQtFY6ncQ1jqRkz\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"November 2026 incident\"}}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "9013600873683f06",
+                  "value": "8b81f789c5e09f7c",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -2462,7 +2473,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -2476,14 +2487,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "8c7b6168ffba7d4f",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "bb3be60bdc9daee9",
               "name": "execute_tool search_docs",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772713.034811,
-              "end_timestamp": 1797772713.036275,
-              "parent_span_id": "9013600873683f06",
+              "start_timestamp": 1797774510.335412,
+              "end_timestamp": 1797774510.336529,
+              "parent_span_id": "8b81f789c5e09f7c",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -2522,7 +2533,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -2534,7 +2545,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "9013600873683f06",
+                  "value": "8b81f789c5e09f7c",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -2566,7 +2577,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -2580,14 +2591,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "9efdfabe324c2942",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "a87b61c195d41072",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772713.036441,
-              "end_timestamp": 1797772714.260536,
-              "parent_span_id": "9013600873683f06",
+              "start_timestamp": 1797774510.336682,
+              "end_timestamp": 1797774512.238746,
+              "parent_span_id": "8b81f789c5e09f7c",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -2626,7 +2637,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What caused the November 2026 incident and how many requests failed per minute?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_w2DM2CdgFTi6RF1oO3pAWr5m\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"November 2026 incident\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_w2DM2CdgFTi6RF1oO3pAWr5m\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"November 2026 incident\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"incident_2026_11.md\\\", \\\"title\\\": \\\"Incident Postmortem: INC-2026-1104 (Vector Index Retry Storm)\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"slo_metrics.md\\\", \\\"title\\\": \\\"Service Level Objectives (SLOs) & Reliability Targets\\\", \\\"score\\\": 4}]}\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What caused the November 2026 incident and how many requests failed per minute?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_rywae8iDkdQtFY6ncQ1jqRkz\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"November 2026 incident\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_rywae8iDkdQtFY6ncQ1jqRkz\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"November 2026 incident\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"incident_2026_11.md\\\", \\\"title\\\": \\\"Incident Postmortem: INC-2026-1104 (Vector Index Retry Storm)\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"slo_metrics.md\\\", \\\"title\\\": \\\"Service Level Objectives (SLOs) & Reliability Targets\\\", \\\"score\\\": 4}]}\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -2634,7 +2645,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -2646,7 +2657,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB619NOWKzc7RlWcR57Vij6lHM3Z",
+                  "value": "chatcmpl-ExBZ0KUGdNFTbES3klYZbJJpQggg6",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -2666,11 +2677,11 @@
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_fQGr9baenecTtZEE4cbRixbN\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"incident_2026_11\"}}, {\"type\": \"tool_call\", \"id\": \"call_N19oQbq0UqpIyQVheYMFf6WZ\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"slo_metrics\"}}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_auIn6Ai3Kza5qQOn90We2chJ\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"incident_2026_11\"}}, {\"type\": \"tool_call\", \"id\": \"call_P9yrD6L13qx05km49Be0ToHf\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"slo_metrics\"}}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "9013600873683f06",
+                  "value": "8b81f789c5e09f7c",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -2702,7 +2713,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -2716,14 +2727,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "a5c2e56047ae386b",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "98317f37ee7a0884",
               "name": "execute_tool read_doc",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772714.260701,
-              "end_timestamp": 1797772714.260889,
-              "parent_span_id": "9013600873683f06",
+              "start_timestamp": 1797774512.238969,
+              "end_timestamp": 1797774512.23927,
+              "parent_span_id": "8b81f789c5e09f7c",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -2762,7 +2773,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -2774,7 +2785,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "9013600873683f06",
+                  "value": "8b81f789c5e09f7c",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -2806,7 +2817,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -2820,14 +2831,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "99855874e121bfd7",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "b83d056ac3e8c9cb",
               "name": "execute_tool read_doc",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772714.260975,
-              "end_timestamp": 1797772714.261037,
-              "parent_span_id": "9013600873683f06",
+              "start_timestamp": 1797774512.239393,
+              "end_timestamp": 1797774512.239493,
+              "parent_span_id": "8b81f789c5e09f7c",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -2866,7 +2877,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -2878,7 +2889,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "9013600873683f06",
+                  "value": "8b81f789c5e09f7c",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -2910,7 +2921,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -2924,14 +2935,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "9d7edabb3d118384",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "b042971a46399da6",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772714.261136,
-              "end_timestamp": 1797772715.906714,
-              "parent_span_id": "9013600873683f06",
+              "start_timestamp": 1797774512.239638,
+              "end_timestamp": 1797774513.456962,
+              "parent_span_id": "8b81f789c5e09f7c",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -2970,7 +2981,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What caused the November 2026 incident and how many requests failed per minute?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_w2DM2CdgFTi6RF1oO3pAWr5m\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"November 2026 incident\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_w2DM2CdgFTi6RF1oO3pAWr5m\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"November 2026 incident\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"incident_2026_11.md\\\", \\\"title\\\": \\\"Incident Postmortem: INC-2026-1104 (Vector Index Retry Storm)\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"slo_metrics.md\\\", \\\"title\\\": \\\"Service Level Objectives (SLOs) & Reliability Targets\\\", \\\"score\\\": 4}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_fQGr9baenecTtZEE4cbRixbN\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"incident_2026_11\"}}, {\"type\": \"tool_call\", \"id\": \"call_N19oQbq0UqpIyQVheYMFf6WZ\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"slo_metrics\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_fQGr9baenecTtZEE4cbRixbN\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"incident_2026_11\\\", \\\"content\\\": \\\"# Incident Postmortem: INC-2026-1104 (Vector Index Retry Storm)\\\\n\\\\n## Summary\\\\nOn November 4, 2026, between 14:12 UTC and 14:49 UTC (duration: 37 minutes), the `eu-central-1` Vector Search API experienced elevated p99 latency (peaking at 2,400 ms) and a 6.4% HTTP 503 error rate. Approximately 18,400 tenant requests failed.\\\\n\\\\n## Root Cause\\\\nA schema mismatch in the Query Router client sent `shard_id` as a string instead of an integer during a canary deploy. The Vector Index rejected malformed payloads with HTTP 400, but the router's retry middleware mistakenly treated HTTP 400 as a transient error and retried 5 times with zero backoff, multiplying traffic by 6x and saturating worker connection pools.\\\\n\\\\n## Remediation & Action Items\\\\n1. Fixed retry policy to retry only on HTTP 429, 502, 503, and 504 with exponential backoff + jitter.\\\\n2. Added strict JSON schema validation in CI before canary rollout.\\\\n3. Added distributed tracing alerts for tool/RPC error rate > 1% over 5 minutes.\\\\n\\\\n## Appendix: Timeline Details\\\\n- 14:12 UTC: Canary deploy v2.14.0 rolled out to 10% of eu-central-1 Query Router pods.\\\\n- 14:15 UTC: Error rate crossed 1%; automated alert paged on-call SRE.\\\\n- 14:24 UTC: Root cause isolated via trace waterfall showing 5x identical 400 retries per request.\\\\n- 14:31 UTC: Canary rollback initiated.\\\\n- 14:49 UTC: Connection pools drained and p99 latency returned to 32 ms baseline.\\\\n\\\", \\\"chars\\\": 1397}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_N19oQbq0UqpIyQVheYMFf6WZ\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"slo_metrics\\\", \\\"content\\\": \\\"# Service Level Objectives (SLOs) & Reliability Targets\\\\n\\\\n## Availability Targets\\\\n- **Gateway API**: 99.95% monthly uptime (error budget: 21.6 minutes per 30-day month).\\\\n- **Fast Path Inference**: 99.90% monthly uptime (error budget: 43.2 minutes per 30-day month).\\\\n- **Vector Search API**: 99.95% monthly uptime.\\\\n\\\\n## Latency SLOs\\\\n- Gateway auth & routing overhead: p95 <= 18 ms, p99 <= 40 ms.\\\\n- Fast Path inference: p95 <= 420 ms, p99 <= 750 ms.\\\\n- Vector Search (top-k=10): p95 <= 35 ms, p99 <= 80 ms.\\\\n\\\\n## Burn Rate Alerts\\\\n- **Page immediately (Sev-1)**: 2% of monthly error budget burned in 1 hour (14.4x burn rate).\\\\n- **Ticket (Sev-2)**: 5% of monthly error budget burned in 6 hours (6x burn rate).\\\\n\\\\n## Appendix: Quarterly SLO Review Process\\\\nAt the end of each quarter, SRE leads review error budget consumption across all tier-0 services. If a service exhausts more than 100% of its monthly error budget in two consecutive months, feature launches are frozen for one sprint to prioritize reliability hardening, chaos testing, and automated rollback improvements. All postmortems must be blameless and published internally within 48 hours of incident resolution.\\\\n\\\", \\\"chars\\\": 1165}\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What caused the November 2026 incident and how many requests failed per minute?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_rywae8iDkdQtFY6ncQ1jqRkz\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"November 2026 incident\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_rywae8iDkdQtFY6ncQ1jqRkz\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"November 2026 incident\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"incident_2026_11.md\\\", \\\"title\\\": \\\"Incident Postmortem: INC-2026-1104 (Vector Index Retry Storm)\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"slo_metrics.md\\\", \\\"title\\\": \\\"Service Level Objectives (SLOs) & Reliability Targets\\\", \\\"score\\\": 4}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_auIn6Ai3Kza5qQOn90We2chJ\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"incident_2026_11\"}}, {\"type\": \"tool_call\", \"id\": \"call_P9yrD6L13qx05km49Be0ToHf\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"slo_metrics\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_auIn6Ai3Kza5qQOn90We2chJ\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"incident_2026_11\\\", \\\"content\\\": \\\"# Incident Postmortem: INC-2026-1104 (Vector Index Retry Storm)\\\\n\\\\n## Summary\\\\nOn November 4, 2026, between 14:12 UTC and 14:49 UTC (duration: 37 minutes), the `eu-central-1` Vector Search API experienced elevated p99 latency (peaking at 2,400 ms) and a 6.4% HTTP 503 error rate. Approximately 18,400 tenant requests failed.\\\\n\\\\n## Root Cause\\\\nA schema mismatch in the Query Router client sent `shard_id` as a string instead of an integer during a canary deploy. The Vector Index rejected malformed payloads with HTTP 400, but the router's retry middleware mistakenly treated HTTP 400 as a transient error and retried 5 times with zero backoff, multiplying traffic by 6x and saturating worker connection pools.\\\\n\\\\n## Remediation & Action Items\\\\n1. Fixed retry policy to retry only on HTTP 429, 502, 503, and 504 with exponential backoff + jitter.\\\\n2. Added strict JSON schema validation in CI before canary rollout.\\\\n3. Added distributed tracing alerts for tool/RPC error rate > 1% over 5 minutes.\\\\n\\\\n## Appendix: Timeline Details\\\\n- 14:12 UTC: Canary deploy v2.14.0 rolled out to 10% of eu-central-1 Query Router pods.\\\\n- 14:15 UTC: Error rate crossed 1%; automated alert paged on-call SRE.\\\\n- 14:24 UTC: Root cause isolated via trace waterfall showing 5x identical 400 retries per request.\\\\n- 14:31 UTC: Canary rollback initiated.\\\\n- 14:49 UTC: Connection pools drained and p99 latency returned to 32 ms baseline.\\\\n\\\", \\\"chars\\\": 1397}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_P9yrD6L13qx05km49Be0ToHf\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"slo_metrics\\\", \\\"content\\\": \\\"# Service Level Objectives (SLOs) & Reliability Targets\\\\n\\\\n## Availability Targets\\\\n- **Gateway API**: 99.95% monthly uptime (error budget: 21.6 minutes per 30-day month).\\\\n- **Fast Path Inference**: 99.90% monthly uptime (error budget: 43.2 minutes per 30-day month).\\\\n- **Vector Search API**: 99.95% monthly uptime.\\\\n\\\\n## Latency SLOs\\\\n- Gateway auth & routing overhead: p95 <= 18 ms, p99 <= 40 ms.\\\\n- Fast Path inference: p95 <= 420 ms, p99 <= 750 ms.\\\\n- Vector Search (top-k=10): p95 <= 35 ms, p99 <= 80 ms.\\\\n\\\\n## Burn Rate Alerts\\\\n- **Page immediately (Sev-1)**: 2% of monthly error budget burned in 1 hour (14.4x burn rate).\\\\n- **Ticket (Sev-2)**: 5% of monthly error budget burned in 6 hours (6x burn rate).\\\\n\\\\n## Appendix: Quarterly SLO Review Process\\\\nAt the end of each quarter, SRE leads review error budget consumption across all tier-0 services. If a service exhausts more than 100% of its monthly error budget in two consecutive months, feature launches are frozen for one sprint to prioritize reliability hardening, chaos testing, and automated rollback improvements. All postmortems must be blameless and published internally within 48 hours of incident resolution.\\\\n\\\", \\\"chars\\\": 1165}\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -2978,7 +2989,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -2990,7 +3001,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB62pzhghxMvqEAAqTgljFISONEC",
+                  "value": "chatcmpl-ExBZ2tK4FgTv4J18iHwkkvbgOfBMK",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -3010,11 +3021,11 @@
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_TbzghhgyOhdtyxz7DewEji0a\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"18400 / 37\"}}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_NP0r1eaOv1u78OMDahhRiEKH\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"18400 / 37\"}}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "9013600873683f06",
+                  "value": "8b81f789c5e09f7c",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -3046,7 +3057,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -3060,14 +3071,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "a795c8da9ed0df05",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "b3823369e35a73bd",
               "name": "execute_tool calculate",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772715.906894,
-              "end_timestamp": 1797772715.90699,
-              "parent_span_id": "9013600873683f06",
+              "start_timestamp": 1797774513.457123,
+              "end_timestamp": 1797774513.457242,
+              "parent_span_id": "8b81f789c5e09f7c",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -3106,7 +3117,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -3118,7 +3129,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "9013600873683f06",
+                  "value": "8b81f789c5e09f7c",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -3150,7 +3161,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -3170,12 +3181,14 @@
   },
   {
     "headers": {
-      "sent_at": "2026-12-20T13:18:38.783818Z",
+      "sent_at": "2026-12-20T13:48:35.900366Z",
       "trace": {
-        "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-        "sample_rand": "0.118091",
+        "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+        "sample_rand": "0.847417",
         "environment": "live-openai-validation",
-        "release": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+        "release": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
+        "public_key": "<redacted>",
+        "org_id": "4512625872601088",
         "transaction": "invoke_agent Local Research Agent (baseline)",
         "sample_rate": "1.0",
         "sampled": "true"
@@ -3192,14 +3205,14 @@
           "version": 2,
           "items": [
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "af1db3b2b4e78fc2",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "b523cced026f87c8",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772715.907105,
-              "end_timestamp": 1797772718.781946,
-              "parent_span_id": "9013600873683f06",
+              "start_timestamp": 1797774513.457362,
+              "end_timestamp": 1797774515.897862,
+              "parent_span_id": "8b81f789c5e09f7c",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -3238,7 +3251,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What caused the November 2026 incident and how many requests failed per minute?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_w2DM2CdgFTi6RF1oO3pAWr5m\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"November 2026 incident\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_w2DM2CdgFTi6RF1oO3pAWr5m\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"November 2026 incident\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"incident_2026_11.md\\\", \\\"title\\\": \\\"Incident Postmortem: INC-2026-1104 (Vector Index Retry Storm)\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"slo_metrics.md\\\", \\\"title\\\": \\\"Service Level Objectives (SLOs) & Reliability Targets\\\", \\\"score\\\": 4}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_fQGr9baenecTtZEE4cbRixbN\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"incident_2026_11\"}}, {\"type\": \"tool_call\", \"id\": \"call_N19oQbq0UqpIyQVheYMFf6WZ\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"slo_metrics\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_fQGr9baenecTtZEE4cbRixbN\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"incident_2026_11\\\", \\\"content\\\": \\\"# Incident Postmortem: INC-2026-1104 (Vector Index Retry Storm)\\\\n\\\\n## Summary\\\\nOn November 4, 2026, between 14:12 UTC and 14:49 UTC (duration: 37 minutes), the `eu-central-1` Vector Search API experienced elevated p99 latency (peaking at 2,400 ms) and a 6.4% HTTP 503 error rate. Approximately 18,400 tenant requests failed.\\\\n\\\\n## Root Cause\\\\nA schema mismatch in the Query Router client sent `shard_id` as a string instead of an integer during a canary deploy. The Vector Index rejected malformed payloads with HTTP 400, but the router's retry middleware mistakenly treated HTTP 400 as a transient error and retried 5 times with zero backoff, multiplying traffic by 6x and saturating worker connection pools.\\\\n\\\\n## Remediation & Action Items\\\\n1. Fixed retry policy to retry only on HTTP 429, 502, 503, and 504 with exponential backoff + jitter.\\\\n2. Added strict JSON schema validation in CI before canary rollout.\\\\n3. Added distributed tracing alerts for tool/RPC error rate > 1% over 5 minutes.\\\\n\\\\n## Appendix: Timeline Details\\\\n- 14:12 UTC: Canary deploy v2.14.0 rolled out to 10% of eu-central-1 Query Router pods.\\\\n- 14:15 UTC: Error rate crossed 1%; automated alert paged on-call SRE.\\\\n- 14:24 UTC: Root cause isolated via trace waterfall showing 5x identical 400 retries per request.\\\\n- 14:31 UTC: Canary rollback initiated.\\\\n- 14:49 UTC: Connection pools drained and p99 latency returned to 32 ms baseline.\\\\n\\\", \\\"chars\\\": 1397}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_N19oQbq0UqpIyQVheYMFf6WZ\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"slo_metrics\\\", \\\"content\\\": \\\"# Service Level Objectives (SLOs) & Reliability Targets\\\\n\\\\n## Availability Targets\\\\n- **Gateway API**: 99.95% monthly uptime (error budget: 21.6 minutes per 30-day month).\\\\n- **Fast Path Inference**: 99.90% monthly uptime (error budget: 43.2 minutes per 30-day month).\\\\n- **Vector Search API**: 99.95% monthly uptime.\\\\n\\\\n## Latency SLOs\\\\n- Gateway auth & routing overhead: p95 <= 18 ms, p99 <= 40 ms.\\\\n- Fast Path inference: p95 <= 420 ms, p99 <= 750 ms.\\\\n- Vector Search (top-k=10): p95 <= 35 ms, p99 <= 80 ms.\\\\n\\\\n## Burn Rate Alerts\\\\n- **Page immediately (Sev-1)**: 2% of monthly error budget burned in 1 hour (14.4x burn rate).\\\\n- **Ticket (Sev-2)**: 5% of monthly error budget burned in 6 hours (6x burn rate).\\\\n\\\\n## Appendix: Quarterly SLO Review Process\\\\nAt the end of each quarter, SRE leads review error budget consumption across all tier-0 services. If a service exhausts more than 100% of its monthly error budget in two consecutive months, feature launches are frozen for one sprint to prioritize reliability hardening, chaos testing, and automated rollback improvements. All postmortems must be blameless and published internally within 48 hours of incident resolution.\\\\n\\\", \\\"chars\\\": 1165}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_TbzghhgyOhdtyxz7DewEji0a\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"18400 / 37\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_TbzghhgyOhdtyxz7DewEji0a\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"18400 / 37\\\", \\\"normalized\\\": \\\"18400 / 37\\\", \\\"result\\\": 497.2973}\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What caused the November 2026 incident and how many requests failed per minute?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_rywae8iDkdQtFY6ncQ1jqRkz\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"November 2026 incident\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_rywae8iDkdQtFY6ncQ1jqRkz\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"November 2026 incident\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"incident_2026_11.md\\\", \\\"title\\\": \\\"Incident Postmortem: INC-2026-1104 (Vector Index Retry Storm)\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"slo_metrics.md\\\", \\\"title\\\": \\\"Service Level Objectives (SLOs) & Reliability Targets\\\", \\\"score\\\": 4}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_auIn6Ai3Kza5qQOn90We2chJ\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"incident_2026_11\"}}, {\"type\": \"tool_call\", \"id\": \"call_P9yrD6L13qx05km49Be0ToHf\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"slo_metrics\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_auIn6Ai3Kza5qQOn90We2chJ\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"incident_2026_11\\\", \\\"content\\\": \\\"# Incident Postmortem: INC-2026-1104 (Vector Index Retry Storm)\\\\n\\\\n## Summary\\\\nOn November 4, 2026, between 14:12 UTC and 14:49 UTC (duration: 37 minutes), the `eu-central-1` Vector Search API experienced elevated p99 latency (peaking at 2,400 ms) and a 6.4% HTTP 503 error rate. Approximately 18,400 tenant requests failed.\\\\n\\\\n## Root Cause\\\\nA schema mismatch in the Query Router client sent `shard_id` as a string instead of an integer during a canary deploy. The Vector Index rejected malformed payloads with HTTP 400, but the router's retry middleware mistakenly treated HTTP 400 as a transient error and retried 5 times with zero backoff, multiplying traffic by 6x and saturating worker connection pools.\\\\n\\\\n## Remediation & Action Items\\\\n1. Fixed retry policy to retry only on HTTP 429, 502, 503, and 504 with exponential backoff + jitter.\\\\n2. Added strict JSON schema validation in CI before canary rollout.\\\\n3. Added distributed tracing alerts for tool/RPC error rate > 1% over 5 minutes.\\\\n\\\\n## Appendix: Timeline Details\\\\n- 14:12 UTC: Canary deploy v2.14.0 rolled out to 10% of eu-central-1 Query Router pods.\\\\n- 14:15 UTC: Error rate crossed 1%; automated alert paged on-call SRE.\\\\n- 14:24 UTC: Root cause isolated via trace waterfall showing 5x identical 400 retries per request.\\\\n- 14:31 UTC: Canary rollback initiated.\\\\n- 14:49 UTC: Connection pools drained and p99 latency returned to 32 ms baseline.\\\\n\\\", \\\"chars\\\": 1397}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_P9yrD6L13qx05km49Be0ToHf\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"slo_metrics\\\", \\\"content\\\": \\\"# Service Level Objectives (SLOs) & Reliability Targets\\\\n\\\\n## Availability Targets\\\\n- **Gateway API**: 99.95% monthly uptime (error budget: 21.6 minutes per 30-day month).\\\\n- **Fast Path Inference**: 99.90% monthly uptime (error budget: 43.2 minutes per 30-day month).\\\\n- **Vector Search API**: 99.95% monthly uptime.\\\\n\\\\n## Latency SLOs\\\\n- Gateway auth & routing overhead: p95 <= 18 ms, p99 <= 40 ms.\\\\n- Fast Path inference: p95 <= 420 ms, p99 <= 750 ms.\\\\n- Vector Search (top-k=10): p95 <= 35 ms, p99 <= 80 ms.\\\\n\\\\n## Burn Rate Alerts\\\\n- **Page immediately (Sev-1)**: 2% of monthly error budget burned in 1 hour (14.4x burn rate).\\\\n- **Ticket (Sev-2)**: 5% of monthly error budget burned in 6 hours (6x burn rate).\\\\n\\\\n## Appendix: Quarterly SLO Review Process\\\\nAt the end of each quarter, SRE leads review error budget consumption across all tier-0 services. If a service exhausts more than 100% of its monthly error budget in two consecutive months, feature launches are frozen for one sprint to prioritize reliability hardening, chaos testing, and automated rollback improvements. All postmortems must be blameless and published internally within 48 hours of incident resolution.\\\\n\\\", \\\"chars\\\": 1165}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_NP0r1eaOv1u78OMDahhRiEKH\", \"name\": \"calculate\", \"arguments\": {\"expression\": \"18400 / 37\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_NP0r1eaOv1u78OMDahhRiEKH\", \"name\": \"calculate\", \"content\": \"{\\\"expression\\\": \\\"18400 / 37\\\", \\\"normalized\\\": \\\"18400 / 37\\\", \\\"result\\\": 497.2973}\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -3246,7 +3259,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -3258,7 +3271,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB64G2KnK1R8Ixj3ktF3XSJPsVsA",
+                  "value": "chatcmpl-ExBZ3KvzgMbnU2ux8mKZjURxOGGVW",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -3270,19 +3283,19 @@
                   "type": "integer"
                 },
                 "gen_ai.usage.output_tokens": {
-                  "value": 165,
+                  "value": 168,
                   "type": "integer"
                 },
                 "gen_ai.usage.total_tokens": {
-                  "value": 1894,
+                  "value": 1897,
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The November 2026 incident, identified as INC-2026-1104, was caused by a schema mismatch in the Query Router client, which sent `shard_id` as a string instead of an integer during a canary deployment. This led to the Vector Index rejecting malformed payloads with HTTP 400 errors. However, the router's retry middleware mistakenly treated these HTTP 400 responses as transient errors and retried the requests five times without any backoff, resulting in a traffic surge that saturated worker connection pools.\\n\\nDuring the incident, approximately 18,400 tenant requests failed, which translates to an average of about 497 requests failing per minute over the 37-minute duration of the incident. \\n\\nFor further details, you can refer to the incident postmortem document [incident_2026_11].\"}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The November 2026 incident, identified as INC-2026-1104, was caused by a schema mismatch in the Query Router client, which sent `shard_id` as a string instead of an integer during a canary deployment. This led to the Vector Index rejecting malformed payloads with HTTP 400 errors. However, the router's retry middleware mistakenly treated these HTTP 400 errors as transient, resulting in 5 retries with zero backoff, which multiplied the traffic by 6x and saturated the worker connection pools.\\n\\nDuring the incident, approximately 18,400 tenant requests failed, resulting in an average failure rate of about **497 requests per minute** over the 37-minute duration of the incident. \\n\\nFor further details, you can refer to the incident postmortem document [incident_2026_11].\"}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "9013600873683f06",
+                  "value": "8b81f789c5e09f7c",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -3314,7 +3327,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -3328,13 +3341,13 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "9013600873683f06",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "8b81f789c5e09f7c",
               "name": "invoke_agent Local Research Agent (baseline)",
               "status": "ok",
               "is_segment": true,
-              "start_timestamp": 1797772712.13919,
-              "end_timestamp": 1797772718.782075,
+              "start_timestamp": 1797774508.743238,
+              "end_timestamp": 1797774515.898034,
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -3377,7 +3390,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -3392,7 +3405,8 @@
                   "value": [
                     "live_openai_benchmark.py",
                     "--repeats",
-                    "3"
+                    "3",
+                    "--send-to-sentry"
                   ],
                   "type": "array"
                 },
@@ -3405,7 +3419,7 @@
                   "type": "string"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The November 2026 incident, identified as INC-2026-1104, was caused by a schema mismatch in the Query Router client, which sent `shard_id` as a string instead of an integer during a canary deployment. This led to the Vector Index rejecting malformed payloads with HTTP 400 errors. However, the router's retry middleware mistakenly treated these HTTP 400 responses as transient errors and retried the requests five times without any backoff, resulting in a traffic surge that saturated worker connection pools.\\n\\nDuring the incident, approximately 18,400 tenant requests failed, which translates to an average of about 497 requests failing per minute over the 37-minute duration of the incident. \\n\\nFor further details, you can refer to the incident postmortem document [incident_2026_11].\"}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The November 2026 incident, identified as INC-2026-1104, was caused by a schema mismatch in the Query Router client, which sent `shard_id` as a string instead of an integer during a canary deployment. This led to the Vector Index rejecting malformed payloads with HTTP 400 errors. However, the router's retry middleware mistakenly treated these HTTP 400 errors as transient, resulting in 5 retries with zero backoff, which multiplied the traffic by 6x and saturated the worker connection pools.\\n\\nDuring the incident, approximately 18,400 tenant requests failed, resulting in an average failure rate of about **497 requests per minute** over the 37-minute duration of the incident. \\n\\nFor further details, you can refer to the incident postmortem document [incident_2026_11].\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.usage.input_tokens": {
@@ -3413,15 +3427,15 @@
                   "type": "integer"
                 },
                 "gen_ai.usage.output_tokens": {
-                  "value": 253,
+                  "value": 256,
                   "type": "integer"
                 },
                 "gen_ai.usage.total_tokens": {
-                  "value": 5269,
+                  "value": 5272,
                   "type": "integer"
                 },
                 "sentry.segment.id": {
-                  "value": "9013600873683f06",
+                  "value": "8b81f789c5e09f7c",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -3453,7 +3467,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -3473,12 +3487,14 @@
   },
   {
     "headers": {
-      "sent_at": "2026-12-20T13:18:42.674302Z",
+      "sent_at": "2026-12-20T13:48:39.677948Z",
       "trace": {
-        "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-        "sample_rand": "0.118091",
+        "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+        "sample_rand": "0.847417",
         "environment": "live-openai-validation",
-        "release": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+        "release": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
+        "public_key": "<redacted>",
+        "org_id": "4512625872601088",
         "transaction": "invoke_agent Local Research Agent (baseline)",
         "sample_rate": "1.0",
         "sampled": "true"
@@ -3495,14 +3511,14 @@
           "version": 2,
           "items": [
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "8a90297d6003a98a",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "b68a7eaf05139ffb",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772718.78261,
-              "end_timestamp": 1797772720.111391,
-              "parent_span_id": "b41c8b77df787dae",
+              "start_timestamp": 1797774515.898838,
+              "end_timestamp": 1797774517.053832,
+              "parent_span_id": "94cda0c21a572bfb",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -3549,7 +3565,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -3561,7 +3577,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB67qnilAQoKUwey0ZRAHv3TY5s5",
+                  "value": "chatcmpl-ExBZ6EivwNc3eP0WfMbFwDnPkQOAD",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -3581,11 +3597,11 @@
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_9xVDJbDbn2SFbfkjaP6j9dSt\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"service-to-service mTLS certificates rotation\"}}, {\"type\": \"tool_call\", \"id\": \"call_S0GFnYf9dBPBTq6pXqrrIzsT\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"max security bounty\"}}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_UqvogrusZgV7CEBYGDm0Lwei\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"service-to-service mTLS certificates rotation\"}}, {\"type\": \"tool_call\", \"id\": \"call_78qzmFKin6Fa3gma0aCW6PKJ\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"max security bounty\"}}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "b41c8b77df787dae",
+                  "value": "94cda0c21a572bfb",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -3617,7 +3633,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -3631,14 +3647,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "88af1b982955cf66",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "bd64983883cb79a9",
               "name": "execute_tool search_docs",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772720.111546,
-              "end_timestamp": 1797772720.11322,
-              "parent_span_id": "b41c8b77df787dae",
+              "start_timestamp": 1797774517.054024,
+              "end_timestamp": 1797774517.055555,
+              "parent_span_id": "94cda0c21a572bfb",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -3677,7 +3693,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -3689,7 +3705,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "b41c8b77df787dae",
+                  "value": "94cda0c21a572bfb",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -3721,7 +3737,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -3735,14 +3751,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "ae684cb70ed1396e",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "929f7fae9e0a0b0b",
               "name": "execute_tool search_docs",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772720.113352,
-              "end_timestamp": 1797772720.114247,
-              "parent_span_id": "b41c8b77df787dae",
+              "start_timestamp": 1797774517.055662,
+              "end_timestamp": 1797774517.056457,
+              "parent_span_id": "94cda0c21a572bfb",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -3781,7 +3797,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -3793,7 +3809,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "b41c8b77df787dae",
+                  "value": "94cda0c21a572bfb",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -3825,7 +3841,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -3839,14 +3855,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "9ec936ccc7a45b35",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "92812c5177d323e2",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772720.114362,
-              "end_timestamp": 1797772721.255004,
-              "parent_span_id": "b41c8b77df787dae",
+              "start_timestamp": 1797774517.056564,
+              "end_timestamp": 1797774518.274748,
+              "parent_span_id": "94cda0c21a572bfb",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -3885,7 +3901,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"How often do service-to-service mTLS certificates rotate and what is the max security bounty?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_9xVDJbDbn2SFbfkjaP6j9dSt\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"service-to-service mTLS certificates rotation\"}}, {\"type\": \"tool_call\", \"id\": \"call_S0GFnYf9dBPBTq6pXqrrIzsT\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"max security bounty\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_9xVDJbDbn2SFbfkjaP6j9dSt\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"service-to-service mTLS certificates rotation\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"security_policy.md\\\", \\\"title\\\": \\\"NebulaCloud Security & Data Handling Policy\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"slo_metrics.md\\\", \\\"title\\\": \\\"Service Level Objectives (SLOs) & Reliability Targets\\\", \\\"score\\\": 22}]}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_S0GFnYf9dBPBTq6pXqrrIzsT\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"max security bounty\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"security_policy.md\\\", \\\"title\\\": \\\"NebulaCloud Security & Data Handling Policy\\\", \\\"score\\\": 19}, {\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 4}]}\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"How often do service-to-service mTLS certificates rotate and what is the max security bounty?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_UqvogrusZgV7CEBYGDm0Lwei\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"service-to-service mTLS certificates rotation\"}}, {\"type\": \"tool_call\", \"id\": \"call_78qzmFKin6Fa3gma0aCW6PKJ\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"max security bounty\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_UqvogrusZgV7CEBYGDm0Lwei\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"service-to-service mTLS certificates rotation\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"security_policy.md\\\", \\\"title\\\": \\\"NebulaCloud Security & Data Handling Policy\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"slo_metrics.md\\\", \\\"title\\\": \\\"Service Level Objectives (SLOs) & Reliability Targets\\\", \\\"score\\\": 22}]}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_78qzmFKin6Fa3gma0aCW6PKJ\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"max security bounty\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"security_policy.md\\\", \\\"title\\\": \\\"NebulaCloud Security & Data Handling Policy\\\", \\\"score\\\": 19}, {\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 4}]}\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -3893,7 +3909,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -3905,7 +3921,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB68OzuGoc1iOCLxo85qskng44OT",
+                  "value": "chatcmpl-ExBZ7C4ieXuF25aLS6RbwCvXdyino",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -3925,11 +3941,11 @@
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_HbO1DNTnRy6ekrXSXL8DFhv3\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"security_policy\"}}, {\"type\": \"tool_call\", \"id\": \"call_yA7SqfprGkYL7YJOwhc5H3QS\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_mEg7KkzuQ0TjzizdxIQHYvkl\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"security_policy\"}}, {\"type\": \"tool_call\", \"id\": \"call_H2OvcWPqGF1BzJuTnHdfWkVe\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "b41c8b77df787dae",
+                  "value": "94cda0c21a572bfb",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -3961,7 +3977,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -3975,14 +3991,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "ab28329cc9c13682",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "b022df91ab584ee8",
               "name": "execute_tool read_doc",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772721.255158,
-              "end_timestamp": 1797772721.255351,
-              "parent_span_id": "b41c8b77df787dae",
+              "start_timestamp": 1797774518.274939,
+              "end_timestamp": 1797774518.275163,
+              "parent_span_id": "94cda0c21a572bfb",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -4021,7 +4037,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -4033,7 +4049,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "b41c8b77df787dae",
+                  "value": "94cda0c21a572bfb",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -4065,7 +4081,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -4079,14 +4095,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "b96ad7262d5dfc41",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "ad1784a295ce62a7",
               "name": "execute_tool read_doc",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772721.255414,
-              "end_timestamp": 1797772721.255474,
-              "parent_span_id": "b41c8b77df787dae",
+              "start_timestamp": 1797774518.275232,
+              "end_timestamp": 1797774518.275296,
+              "parent_span_id": "94cda0c21a572bfb",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -4125,7 +4141,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -4137,7 +4153,7 @@
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "b41c8b77df787dae",
+                  "value": "94cda0c21a572bfb",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -4169,7 +4185,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -4183,14 +4199,14 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "8dd6c115386e53eb",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "870f1a5a3ebe3dbc",
               "name": "chat gpt-4o-mini",
               "status": "ok",
               "is_segment": false,
-              "start_timestamp": 1797772721.255574,
-              "end_timestamp": 1797772722.673685,
-              "parent_span_id": "b41c8b77df787dae",
+              "start_timestamp": 1797774518.275407,
+              "end_timestamp": 1797774519.677127,
+              "parent_span_id": "94cda0c21a572bfb",
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -4229,7 +4245,7 @@
                   "type": "string"
                 },
                 "gen_ai.input.messages": {
-                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"How often do service-to-service mTLS certificates rotate and what is the max security bounty?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_9xVDJbDbn2SFbfkjaP6j9dSt\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"service-to-service mTLS certificates rotation\"}}, {\"type\": \"tool_call\", \"id\": \"call_S0GFnYf9dBPBTq6pXqrrIzsT\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"max security bounty\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_9xVDJbDbn2SFbfkjaP6j9dSt\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"service-to-service mTLS certificates rotation\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"security_policy.md\\\", \\\"title\\\": \\\"NebulaCloud Security & Data Handling Policy\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"slo_metrics.md\\\", \\\"title\\\": \\\"Service Level Objectives (SLOs) & Reliability Targets\\\", \\\"score\\\": 22}]}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_S0GFnYf9dBPBTq6pXqrrIzsT\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"max security bounty\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"security_policy.md\\\", \\\"title\\\": \\\"NebulaCloud Security & Data Handling Policy\\\", \\\"score\\\": 19}, {\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 4}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_HbO1DNTnRy6ekrXSXL8DFhv3\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"security_policy\"}}, {\"type\": \"tool_call\", \"id\": \"call_yA7SqfprGkYL7YJOwhc5H3QS\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_HbO1DNTnRy6ekrXSXL8DFhv3\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"security_policy\\\", \\\"content\\\": \\\"# NebulaCloud Security & Data Handling Policy\\\\n\\\\n## Data Classification\\\\n- **Tier 1 (Restricted)**: Customer API keys, OAuth secrets, billing credentials. Encrypted at rest with AES-256-GCM using customer-managed KMS keys and never logged.\\\\n- **Tier 2 (Confidential)**: Customer prompts, model completions, and RAG documents. Zero data retention by default unless the tenant explicitly opts into observability trace logging.\\\\n- **Tier 3 (Internal)**: Aggregate latency metrics, token counts, and error codes.\\\\n\\\\n## Key Rotation & Access Control\\\\n- Service-to-service mTLS certificates rotate automatically every 24 hours.\\\\n- Production SSH access is disabled; engineers use short-lived OIDC tokens (max 4-hour TTL) via bastion audit proxies.\\\\n- External security researchers can report vulnerabilities via the public Security Policy; critical remote code execution findings qualify for up to $15,000 bounty.\\\\n\\\\n## Appendix: Compliance Certifications\\\\nNebulaCloud maintains SOC 2 Type II, ISO 27001, and GDPR compliance. Penetration tests are conducted semi-annually by independent CREST-accredited firms. All dependencies are scanned on every pull request with automated SBOM generation and CVE gating for CVSS >= 7.0 vulnerabilities.\\\\n\\\", \\\"chars\\\": 1222}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_yA7SqfprGkYL7YJOwhc5H3QS\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}]",
+                  "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"How often do service-to-service mTLS certificates rotate and what is the max security bounty?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_UqvogrusZgV7CEBYGDm0Lwei\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"service-to-service mTLS certificates rotation\"}}, {\"type\": \"tool_call\", \"id\": \"call_78qzmFKin6Fa3gma0aCW6PKJ\", \"name\": \"search_docs\", \"arguments\": {\"query\": \"max security bounty\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_UqvogrusZgV7CEBYGDm0Lwei\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"service-to-service mTLS certificates rotation\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"security_policy.md\\\", \\\"title\\\": \\\"NebulaCloud Security & Data Handling Policy\\\", \\\"score\\\": 25}, {\\\"file_name\\\": \\\"slo_metrics.md\\\", \\\"title\\\": \\\"Service Level Objectives (SLOs) & Reliability Targets\\\", \\\"score\\\": 22}]}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_78qzmFKin6Fa3gma0aCW6PKJ\", \"name\": \"search_docs\", \"content\": \"{\\\"query\\\": \\\"max security bounty\\\", \\\"results\\\": [{\\\"file_name\\\": \\\"security_policy.md\\\", \\\"title\\\": \\\"NebulaCloud Security & Data Handling Policy\\\", \\\"score\\\": 19}, {\\\"file_name\\\": \\\"pricing_and_quotas.md\\\", \\\"title\\\": \\\"NebulaCloud Pricing & Tenant Quotas\\\", \\\"score\\\": 4}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_mEg7KkzuQ0TjzizdxIQHYvkl\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"security_policy\"}}, {\"type\": \"tool_call\", \"id\": \"call_H2OvcWPqGF1BzJuTnHdfWkVe\", \"name\": \"read_doc\", \"arguments\": {\"doc_id\": \"pricing_and_quotas\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_mEg7KkzuQ0TjzizdxIQHYvkl\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"security_policy\\\", \\\"content\\\": \\\"# NebulaCloud Security & Data Handling Policy\\\\n\\\\n## Data Classification\\\\n- **Tier 1 (Restricted)**: Customer API keys, OAuth secrets, billing credentials. Encrypted at rest with AES-256-GCM using customer-managed KMS keys and never logged.\\\\n- **Tier 2 (Confidential)**: Customer prompts, model completions, and RAG documents. Zero data retention by default unless the tenant explicitly opts into observability trace logging.\\\\n- **Tier 3 (Internal)**: Aggregate latency metrics, token counts, and error codes.\\\\n\\\\n## Key Rotation & Access Control\\\\n- Service-to-service mTLS certificates rotate automatically every 24 hours.\\\\n- Production SSH access is disabled; engineers use short-lived OIDC tokens (max 4-hour TTL) via bastion audit proxies.\\\\n- External security researchers can report vulnerabilities via the public Security Policy; critical remote code execution findings qualify for up to $15,000 bounty.\\\\n\\\\n## Appendix: Compliance Certifications\\\\nNebulaCloud maintains SOC 2 Type II, ISO 27001, and GDPR compliance. Penetration tests are conducted semi-annually by independent CREST-accredited firms. All dependencies are scanned on every pull request with automated SBOM generation and CVE gating for CVSS >= 7.0 vulnerabilities.\\\\n\\\", \\\"chars\\\": 1222}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_H2OvcWPqGF1BzJuTnHdfWkVe\", \"name\": \"read_doc\", \"content\": \"{\\\"doc_id\\\": \\\"pricing_and_quotas\\\", \\\"content\\\": \\\"# NebulaCloud Pricing & Tenant Quotas\\\\n\\\\n## Plan Tiers\\\\n| Tier | Monthly Base Fee | Included Tokens | Overage Rate (per 1M tokens) | Max Concurrent Requests |\\\\n| --- | --- | --- | --- | --- |\\\\n| Free Developer | $0 | 2,000,000 | N/A (hard cap) | 5 |\\\\n| Starter | $49 | 25,000,000 | $1.80 | 25 |\\\\n| Growth | $299 | 200,000,000 | $1.20 | 120 |\\\\n| Enterprise | $1,499 | 1,500,000,000 | $0.85 | 1,000 |\\\\n\\\\n## Storage & Vector Costs\\\\n- Vector storage: $0.25 per GB-month after the first 5 GB free.\\\\n- Audit log retention: 30 days included on Starter/Growth; 365 days included on Enterprise ($0.10/GB-month add-on for Starter/Growth).\\\\n\\\\n## Billing Rules\\\\nAnnual prepaid contracts receive a 15% discount on the monthly base fee (overage rates remain unchanged). Invoices are generated on the 1st of each UTC month.\\\\n\\\\n## Appendix: Enterprise Procurement FAQ\\\\nEnterprise customers requiring custom DPAs, SOC 2 Type II reports, or dedicated single-tenant VPC deployments should contact sales engineering at least 14 business days before target go-live. Standard payment terms are Net-30 via ACH or wire transfer. Academic and open-source maintainers may apply for the Community Grant program, which provides Growth-tier concurrency limits at $0 base fee for 12 months subject to quarterly usage reviews and public attribution guidelines.\\\\n\\\", \\\"chars\\\": 1312}\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.conversation.id": {
@@ -4237,7 +4253,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -4249,7 +4265,7 @@
                   "type": "string"
                 },
                 "gen_ai.response.id": {
-                  "value": "chatcmpl-ExB69vjWD5fuDkHSYoIvME6usUMv3",
+                  "value": "chatcmpl-ExBZ8i5sBoYTamj8jSlqkEX7uOW8M",
                   "type": "string"
                 },
                 "gen_ai.response.finish_reasons": {
@@ -4261,19 +4277,19 @@
                   "type": "integer"
                 },
                 "gen_ai.usage.output_tokens": {
-                  "value": 65,
+                  "value": 64,
                   "type": "integer"
                 },
                 "gen_ai.usage.total_tokens": {
-                  "value": 1748,
+                  "value": 1747,
                   "type": "integer"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Service-to-service mTLS certificates rotate automatically every 24 hours. Additionally, external security researchers can report vulnerabilities, with critical remote code execution findings qualifying for a maximum bounty of up to $15,000. \\n\\nFor further details, you can refer to the NebulaCloud Security & Data Handling Policy [security_policy.md].\"}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Service-to-service mTLS certificates rotate automatically every 24 hours. Additionally, external security researchers can report vulnerabilities, with critical remote code execution findings qualifying for a maximum bounty of up to $15,000. \\n\\nFor further details, please refer to the NebulaCloud Security & Data Handling Policy [security_policy.md].\"}]}]",
                   "type": "string"
                 },
                 "sentry.segment.id": {
-                  "value": "b41c8b77df787dae",
+                  "value": "94cda0c21a572bfb",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -4305,7 +4321,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
@@ -4319,13 +4335,13 @@
               }
             },
             {
-              "trace_id": "3b28ab782a964cf2aa5efaa4853c05d8",
-              "span_id": "b41c8b77df787dae",
+              "trace_id": "14562dbf8ff64aaf9450fb8a15f52076",
+              "span_id": "94cda0c21a572bfb",
               "name": "invoke_agent Local Research Agent (baseline)",
               "status": "ok",
               "is_segment": true,
-              "start_timestamp": 1797772718.78251,
-              "end_timestamp": 1797772722.673833,
+              "start_timestamp": 1797774515.898707,
+              "end_timestamp": 1797774519.67732,
               "attributes": {
                 "sentry.origin": {
                   "value": "manual",
@@ -4368,7 +4384,7 @@
                   "type": "string"
                 },
                 "thread.id": {
-                  "value": "140050773063552",
+                  "value": "140505695160192",
                   "type": "string"
                 },
                 "thread.name": {
@@ -4383,7 +4399,8 @@
                   "value": [
                     "live_openai_benchmark.py",
                     "--repeats",
-                    "3"
+                    "3",
+                    "--send-to-sentry"
                   ],
                   "type": "array"
                 },
@@ -4396,7 +4413,7 @@
                   "type": "string"
                 },
                 "gen_ai.output.messages": {
-                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Service-to-service mTLS certificates rotate automatically every 24 hours. Additionally, external security researchers can report vulnerabilities, with critical remote code execution findings qualifying for a maximum bounty of up to $15,000. \\n\\nFor further details, you can refer to the NebulaCloud Security & Data Handling Policy [security_policy.md].\"}]}]",
+                  "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Service-to-service mTLS certificates rotate automatically every 24 hours. Additionally, external security researchers can report vulnerabilities, with critical remote code execution findings qualifying for a maximum bounty of up to $15,000. \\n\\nFor further details, please refer to the NebulaCloud Security & Data Handling Policy [security_policy.md].\"}]}]",
                   "type": "string"
                 },
                 "gen_ai.usage.input_tokens": {
@@ -4404,15 +4421,15 @@
                   "type": "integer"
                 },
                 "gen_ai.usage.output_tokens": {
-                  "value": 168,
+                  "value": 167,
                   "type": "integer"
                 },
                 "gen_ai.usage.total_tokens": {
-                  "value": 3564,
+                  "value": 3563,
                   "type": "integer"
                 },
                 "sentry.segment.id": {
-                  "value": "b41c8b77df787dae",
+                  "value": "94cda0c21a572bfb",
                   "type": "string"
                 },
                 "sentry.segment.name": {
@@ -4444,7 +4461,7 @@
                   "type": "string"
                 },
                 "sentry.release": {
-                  "value": "1cbb80e58ca0a0a1e18e44dd98c13a7968628112",
+                  "value": "cf2a13166f92e3c86fe8c4559b5fca80a6f978f5",
                   "type": "string"
                 },
                 "user.id": {
