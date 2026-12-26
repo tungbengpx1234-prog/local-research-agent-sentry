@@ -1,0 +1,763 @@
+{
+  "mode": "live_openai_validation",
+  "run_started_utc": "2026-12-26T09:30:11+00:00",
+  "model_requested": "gpt-4o-mini",
+  "temperature": 0.0,
+  "max_output_tokens": 400,
+  "sdk_versions": {
+    "openai": "3.74.1",
+    "sentry_sdk": "3.1.0",
+    "python": "3.13.5"
+  },
+  "token_source": "OpenAI API usage.prompt_tokens / usage.completion_tokens (billed tokens)",
+  "pricing": {
+    "input_usd_per_1m": 0.15,
+    "cached_input_usd_per_1m": 0.075,
+    "output_usd_per_1m": 0.6,
+    "source": "https://developers.openai.com/api/docs/pricing (gpt-4o-mini, Standard tier)"
+  },
+  "sentry": {
+    "sent_to_sentry": true,
+    "capture": "LocalCaptureTransport (real sentry-sdk v2 span envelopes) + forwarded to SENTRY_DSN"
+  },
+  "baseline": {
+    "queries_run": 5,
+    "conversations": 3,
+    "answers_correct": 5,
+    "sentry_spans_captured": 33,
+    "agent_spans": 5,
+    "llm_calls": 16,
+    "chat_spans_captured": 16,
+    "tool_calls": 12,
+    "tool_spans_captured": 12,
+    "tool_errors": 0,
+    "tool_error_spans_captured": 0,
+    "tool_errors_by_name": {},
+    "tool_error_types": {},
+    "read_doc_calls": 5,
+    "read_doc_result_chars_total": 6858,
+    "read_doc_result_chars_mean": 1371.6,
+    "input_tokens": 22647,
+    "cached_input_tokens": 12288,
+    "output_tokens": 651,
+    "total_tokens": 23298,
+    "mean_tokens_per_query": 4659.6,
+    "total_latency_ms": 20613.55,
+    "mean_latency_ms": 4122.71,
+    "estimated_cost_usd": 0.002866,
+    "estimated_cost_per_1000_queries_usd": 0.5732,
+    "response_models": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "sentry_trace_ids": [
+      "8df46b8f347a44a98f559b04ffa48426"
+    ],
+    "sentry_agent_span_ids": [
+      "a8dff56a6e0b6dd9",
+      "955d5f016a604fe0",
+      "8adc26b527899bce",
+      "8b668894d1a66496",
+      "93362b3cef1e5b90"
+    ]
+  },
+  "fixed": {
+    "queries_run": 5,
+    "conversations": 3,
+    "answers_correct": 4,
+    "sentry_spans_captured": 36,
+    "agent_spans": 5,
+    "llm_calls": 18,
+    "chat_spans_captured": 18,
+    "tool_calls": 13,
+    "tool_spans_captured": 13,
+    "tool_errors": 2,
+    "tool_error_spans_captured": 2,
+    "tool_errors_by_name": {
+      "calculate": 2
+    },
+    "tool_error_types": {
+      "ValueError": 2
+    },
+    "read_doc_calls": 3,
+    "read_doc_result_chars_total": 2832,
+    "read_doc_result_chars_mean": 944.0,
+    "input_tokens": 15945,
+    "cached_input_tokens": 3072,
+    "output_tokens": 456,
+    "total_tokens": 16401,
+    "mean_tokens_per_query": 3280.2,
+    "total_latency_ms": 20673.88,
+    "mean_latency_ms": 4134.78,
+    "estimated_cost_usd": 0.002435,
+    "estimated_cost_per_1000_queries_usd": 0.487,
+    "response_models": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "sentry_trace_ids": [
+      "8df46b8f347a44a98f559b04ffa48426"
+    ],
+    "sentry_agent_span_ids": [
+      "b16a5f32d9d8d43d",
+      "a84b03197f7ab0a9",
+      "b7ae44c0b03cbddb",
+      "aa272728b09356e9",
+      "830085ed5cab7a3c"
+    ]
+  },
+  "comparison": {
+    "input_tokens_change_pct": -29.6,
+    "total_tokens_change_pct": -29.6,
+    "llm_calls_change_pct": 12.5,
+    "tool_calls_change_pct": 8.3,
+    "tool_errors_baseline": 0,
+    "tool_errors_fixed": 2,
+    "mean_latency_change_pct": 0.3,
+    "estimated_cost_change_pct": -15.0
+  },
+  "per_query_baseline": [
+    {
+      "id": "H1",
+      "conversation_id": "conv_heldout_pricing_01_baseline",
+      "scenario": "overage arithmetic",
+      "query": "What is the monthly overage charge on Growth if we use 260 million tokens?",
+      "expected": "$72 = (260 - 200) * 1.20",
+      "answer": "If you use 260 million tokens on the Growth plan, the monthly overage charge would be $72.00 (for 60 million tokens over the included 200 million tokens at a rate of $1.20 per million tokens). [pricing_and_quotas.md]",
+      "answer_correct": true,
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 4269,
+      "cached_input_tokens": 1280,
+      "output_tokens": 118,
+      "total_tokens": 4387,
+      "wall_latency_ms": 4750.48,
+      "openai_api_latency_ms": 4745.64,
+      "estimated_cost_usd": 0.000615,
+      "sentry_trace_id": "8df46b8f347a44a98f559b04ffa48426",
+      "sentry_agent_span_id": "a8dff56a6e0b6dd9",
+      "openai_response_ids": [
+        "chatcmpl-EzIMCXMMWw21HHmU0Khuilsu2Era8",
+        "chatcmpl-EzIMDMxoLJ9VFW8gJ9foZqzfoDbQU",
+        "chatcmpl-EzIMEu1lZgJYYQLgxNHqnd4bUDcWa",
+        "chatcmpl-EzIMFGsk9iCTckoFHdpMgw4LENzTP"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "H2",
+      "conversation_id": "conv_heldout_pricing_01_baseline",
+      "scenario": "follow-up on another tier",
+      "query": "And what would the same usage cost in total per month on Starter, base fee included?",
+      "expected": "$472 = 49 + (260 - 25) * 1.80",
+      "answer": "On the Starter plan, the total monthly cost for using 260 million tokens would be $472.00. This includes the base fee of $49 and an overage charge of $423.00 for the additional 235 million tokens used beyond the included 25 million tokens (at a rate of $1.80 per million tokens). [pricing_and_quotas.md]",
+      "answer_correct": true,
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "input_tokens": 3349,
+      "cached_input_tokens": 2688,
+      "output_tokens": 135,
+      "total_tokens": 3484,
+      "wall_latency_ms": 3089.36,
+      "openai_api_latency_ms": 3087.48,
+      "estimated_cost_usd": 0.000382,
+      "sentry_trace_id": "8df46b8f347a44a98f559b04ffa48426",
+      "sentry_agent_span_id": "955d5f016a604fe0",
+      "openai_response_ids": [
+        "chatcmpl-EzIMHiH2s17V1DLnuK66T5etYGQgJ",
+        "chatcmpl-EzIMISukoueaMwPzmq0PLD3MRyqqn"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "H3",
+      "conversation_id": "conv_heldout_pricing_01_baseline",
+      "scenario": "follow-up on another section",
+      "query": "How much does storing 130 GB of vectors cost per month?",
+      "expected": "$31.25 = (130 - 5) * 0.25",
+      "answer": "Storing 130 GB of vectors would cost $31.25 per month, which accounts for the first 5 GB being free and the remaining 125 GB charged at $0.25 per GB-month. [pricing_and_quotas.md]",
+      "answer_correct": true,
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 9314,
+      "cached_input_tokens": 8320,
+      "output_tokens": 109,
+      "total_tokens": 9423,
+      "wall_latency_ms": 4632.7,
+      "openai_api_latency_ms": 4628.97,
+      "estimated_cost_usd": 0.000839,
+      "sentry_trace_id": "8df46b8f347a44a98f559b04ffa48426",
+      "sentry_agent_span_id": "8adc26b527899bce",
+      "openai_response_ids": [
+        "chatcmpl-EzIMKswggw1PeuwDIlN8guUSvF1yv",
+        "chatcmpl-EzIMLOtDPs39mqV5febExTY0aXBOp",
+        "chatcmpl-EzIMMKD0dhXRQMCqX676XUhFnpwRT",
+        "chatcmpl-EzIMN4L0B9w8sZoQFVJcHgWN4QGCF"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "H4",
+      "conversation_id": "conv_heldout_limits_02_baseline",
+      "scenario": "derived ratio",
+      "query": "If a Growth tenant hits both rate limits at once, how many tokens is that per request on average?",
+      "expected": "about 3,333 = 2,000,000 / 600",
+      "answer": "For a Growth tenant, the rate limits are as follows:\n\n- **Requests**: 600 requests per minute\n- **Tokens**: 2,000,000 tokens per minute\n\nTo find the average number of tokens per request when both limits are hit simultaneously, we can calculate:\n\n\\[\n\\text{Average tokens per request} = \\frac{\\text{Total tokens per minute}}{\\text{Total requests per minute}} = \\frac{2,000,000 \\text{ tokens}}{600 \\text{ requests}} \\approx 3333.33 \\text{ tokens/request}\n\\]\n\nThus, on average, a Growth tenant would use approximately **3,333 tokens per request** when hitting both rate limits at once.",
+      "answer_correct": true,
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "input_tokens": 2841,
+      "cached_input_tokens": 0,
+      "output_tokens": 185,
+      "total_tokens": 3026,
+      "wall_latency_ms": 4579.42,
+      "openai_api_latency_ms": 4576.24,
+      "estimated_cost_usd": 0.000537,
+      "sentry_trace_id": "8df46b8f347a44a98f559b04ffa48426",
+      "sentry_agent_span_id": "8b668894d1a66496",
+      "openai_response_ids": [
+        "chatcmpl-EzIMPvvI8lpZ6PRi3dyhjQffWUMAV",
+        "chatcmpl-EzIMQJPkwUaJrtWFYEY9k0jAs792Q",
+        "chatcmpl-EzIMREqRIFpZpc8biXDuufVMX9iIX"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "H5",
+      "conversation_id": "conv_heldout_incident_03_baseline",
+      "scenario": "fact stored only in an appendix, which v3.1 leaves out by default",
+      "query": "In INC-2026-1104, how many minutes passed between the canary rollout and the start of the rollback?",
+      "expected": "19 minutes (14:12 to 14:31 UTC)",
+      "answer": "The time that passed between the canary rollout and the start of the rollback in incident INC-2026-1104 was 19 minutes. The canary deploy began at 14:12 UTC, and the rollback was initiated at 14:31 UTC. \n\n[incident_2026_11.md]",
+      "answer_correct": true,
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "input_tokens": 2874,
+      "cached_input_tokens": 0,
+      "output_tokens": 104,
+      "total_tokens": 2978,
+      "wall_latency_ms": 3561.59,
+      "openai_api_latency_ms": 3558.7,
+      "estimated_cost_usd": 0.000493,
+      "sentry_trace_id": "8df46b8f347a44a98f559b04ffa48426",
+      "sentry_agent_span_id": "93362b3cef1e5b90",
+      "openai_response_ids": [
+        "chatcmpl-EzIMT0p72ERqljgV0Mi0IMJ3hMPK1",
+        "chatcmpl-EzIMUBevVN7qcyaVmqM9NPVnq5xqL",
+        "chatcmpl-EzIMVlNpFQfl4tYdwutddzI5mGvCC"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    }
+  ],
+  "per_query_fixed": [
+    {
+      "id": "H1",
+      "conversation_id": "conv_heldout_pricing_01_fixed",
+      "scenario": "overage arithmetic",
+      "query": "What is the monthly overage charge on Growth if we use 260 million tokens?",
+      "expected": "$72 = (260 - 200) * 1.20",
+      "answer": "The monthly overage charge on the Growth plan for using 260 million tokens is $72.00.",
+      "answer_correct": true,
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 3349,
+      "cached_input_tokens": 1024,
+      "output_tokens": 88,
+      "total_tokens": 3437,
+      "wall_latency_ms": 4348.78,
+      "openai_api_latency_ms": 4345.07,
+      "estimated_cost_usd": 0.000478,
+      "sentry_trace_id": "8df46b8f347a44a98f559b04ffa48426",
+      "sentry_agent_span_id": "b16a5f32d9d8d43d",
+      "openai_response_ids": [
+        "chatcmpl-EzIMXgvhLnsJg5I0huQ4mr40opysG",
+        "chatcmpl-EzIMYsdmWEXym1JxBA5zjGw3Y2aMo",
+        "chatcmpl-EzIMZENMi6rLRf2DF6KjMoaH5cSkr",
+        "chatcmpl-EzIMaKAIX4pZsxlFHP8vEERN7eQLi"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "H2",
+      "conversation_id": "conv_heldout_pricing_01_fixed",
+      "scenario": "follow-up on another tier",
+      "query": "And what would the same usage cost in total per month on Starter, base fee included?",
+      "expected": "$472 = 49 + (260 - 25) * 1.80",
+      "answer": "The total monthly cost on the Starter plan for using 260 million tokens, including the base fee, would be $472.00.",
+      "answer_correct": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "input_tokens": 1942,
+      "cached_input_tokens": 0,
+      "output_tokens": 53,
+      "total_tokens": 1995,
+      "wall_latency_ms": 2001.55,
+      "openai_api_latency_ms": 2000.39,
+      "estimated_cost_usd": 0.000323,
+      "sentry_trace_id": "8df46b8f347a44a98f559b04ffa48426",
+      "sentry_agent_span_id": "a84b03197f7ab0a9",
+      "openai_response_ids": [
+        "chatcmpl-EzIMbCEPJrr1bU0g9ZX71j9OYzews",
+        "chatcmpl-EzIMcTDTUyTjrtHTi3GEMX3TEqoNR"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "H3",
+      "conversation_id": "conv_heldout_pricing_01_fixed",
+      "scenario": "follow-up on another section",
+      "query": "How much does storing 130 GB of vectors cost per month?",
+      "expected": "$31.25 = (130 - 5) * 0.25",
+      "answer": "Storing 130 GB of vectors would cost $31.25 per month.",
+      "answer_correct": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "input_tokens": 2182,
+      "cached_input_tokens": 1024,
+      "output_tokens": 40,
+      "total_tokens": 2222,
+      "wall_latency_ms": 2120.01,
+      "openai_api_latency_ms": 2118.91,
+      "estimated_cost_usd": 0.000275,
+      "sentry_trace_id": "8df46b8f347a44a98f559b04ffa48426",
+      "sentry_agent_span_id": "b7ae44c0b03cbddb",
+      "openai_response_ids": [
+        "chatcmpl-EzIMdyafZ3RXGplBlZRaKDAtEsBND",
+        "chatcmpl-EzIMevcQRIHv8rspaZkfg7Xwj4wVL"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "H4",
+      "conversation_id": "conv_heldout_limits_02_fixed",
+      "scenario": "derived ratio",
+      "query": "If a Growth tenant hits both rate limits at once, how many tokens is that per request on average?",
+      "expected": "about 3,333 = 2,000,000 / 600",
+      "answer": "If a Growth tenant hits both rate limits at once, the average number of tokens per request is approximately 3333.33 tokens. This is calculated based on the limits of 2,000,000 tokens per minute and 600 requests per minute [api_rate_limits].",
+      "answer_correct": true,
+      "llm_calls": 5,
+      "tool_calls": 4,
+      "tool_errors": 1,
+      "input_tokens": 4321,
+      "cached_input_tokens": 1024,
+      "output_tokens": 140,
+      "total_tokens": 4461,
+      "wall_latency_ms": 5873.0,
+      "openai_api_latency_ms": 5869.07,
+      "estimated_cost_usd": 0.000655,
+      "sentry_trace_id": "8df46b8f347a44a98f559b04ffa48426",
+      "sentry_agent_span_id": "aa272728b09356e9",
+      "openai_response_ids": [
+        "chatcmpl-EzIMfXAjHsY4nVaVNzaVEtcZYVunV",
+        "chatcmpl-EzIMguZAPojz9hmt6MJFmBUpunsHq",
+        "chatcmpl-EzIMhTmtrD44a1R8G4hO9zctYQmb6",
+        "chatcmpl-EzIMi31lUKvVmY4vV5iiBaqsQ0uHb",
+        "chatcmpl-EzIMjStRJ0BRJKc6y1zZhTMAxh5lL"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "H5",
+      "conversation_id": "conv_heldout_incident_03_fixed",
+      "scenario": "fact stored only in an appendix, which v3.1 leaves out by default",
+      "query": "In INC-2026-1104, how many minutes passed between the canary rollout and the start of the rollback?",
+      "expected": "19 minutes (14:12 to 14:31 UTC)",
+      "answer": "The time that passed between the canary rollout and the start of the rollback in incident INC-2026-1104 was 37 minutes. [incident_2026_11]",
+      "answer_correct": false,
+      "llm_calls": 5,
+      "tool_calls": 4,
+      "tool_errors": 1,
+      "input_tokens": 4151,
+      "cached_input_tokens": 0,
+      "output_tokens": 135,
+      "total_tokens": 4286,
+      "wall_latency_ms": 6330.54,
+      "openai_api_latency_ms": 6326.0,
+      "estimated_cost_usd": 0.000704,
+      "sentry_trace_id": "8df46b8f347a44a98f559b04ffa48426",
+      "sentry_agent_span_id": "830085ed5cab7a3c",
+      "openai_response_ids": [
+        "chatcmpl-EzIMlQx5cIs6f5QNjYVWZW7d6Fa5B",
+        "chatcmpl-EzIMmymSEPIlXqekFCFcAYEc13iDb",
+        "chatcmpl-EzIMnVNLQ4SJntZUZtDdB6pzTOp4E",
+        "chatcmpl-EzIMowTwPJJBJh59NJIT4ig20amW8",
+        "chatcmpl-EzIMqIFjubFTqYZw7bCup1X1VuaN4"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    }
+  ],
+  "repeats": 3,
+  "detailed_repeat": 1,
+  "repeat_summaries": [
+    {
+      "repeat": 1,
+      "baseline": {
+        "answers_correct": 5,
+        "llm_calls": 16,
+        "tool_calls": 12,
+        "tool_errors": 0,
+        "input_tokens": 22647,
+        "cached_input_tokens": 12288,
+        "output_tokens": 651,
+        "total_tokens": 23298,
+        "read_doc_result_chars_total": 6858,
+        "mean_latency_ms": 4122.71,
+        "estimated_cost_usd": 0.002866,
+        "estimated_cost_per_1000_queries_usd": 0.5732,
+        "sentry_trace_ids": [
+          "8df46b8f347a44a98f559b04ffa48426"
+        ],
+        "sentry_agent_span_ids": [
+          "a8dff56a6e0b6dd9",
+          "955d5f016a604fe0",
+          "8adc26b527899bce",
+          "8b668894d1a66496",
+          "93362b3cef1e5b90"
+        ]
+      },
+      "fixed": {
+        "answers_correct": 4,
+        "llm_calls": 18,
+        "tool_calls": 13,
+        "tool_errors": 2,
+        "input_tokens": 15945,
+        "cached_input_tokens": 3072,
+        "output_tokens": 456,
+        "total_tokens": 16401,
+        "read_doc_result_chars_total": 2832,
+        "mean_latency_ms": 4134.78,
+        "estimated_cost_usd": 0.002435,
+        "estimated_cost_per_1000_queries_usd": 0.487,
+        "sentry_trace_ids": [
+          "8df46b8f347a44a98f559b04ffa48426"
+        ],
+        "sentry_agent_span_ids": [
+          "b16a5f32d9d8d43d",
+          "a84b03197f7ab0a9",
+          "b7ae44c0b03cbddb",
+          "aa272728b09356e9",
+          "830085ed5cab7a3c"
+        ]
+      }
+    },
+    {
+      "repeat": 2,
+      "baseline": {
+        "answers_correct": 5,
+        "llm_calls": 16,
+        "tool_calls": 12,
+        "tool_errors": 0,
+        "input_tokens": 22853,
+        "cached_input_tokens": 13824,
+        "output_tokens": 701,
+        "total_tokens": 23554,
+        "read_doc_result_chars_total": 6858,
+        "mean_latency_ms": 4630.75,
+        "estimated_cost_usd": 0.002812,
+        "estimated_cost_per_1000_queries_usd": 0.5623,
+        "sentry_trace_ids": [
+          "8df46b8f347a44a98f559b04ffa48426"
+        ],
+        "sentry_agent_span_ids": [
+          "89218f79d6a08bf3",
+          "b85dab8db2ba4290",
+          "b800568f93f39257",
+          "945a7b181c384c9b",
+          "b6e17fe38e0bdfe5"
+        ]
+      },
+      "fixed": {
+        "answers_correct": 4,
+        "llm_calls": 18,
+        "tool_calls": 13,
+        "tool_errors": 2,
+        "input_tokens": 15945,
+        "cached_input_tokens": 4096,
+        "output_tokens": 455,
+        "total_tokens": 16400,
+        "read_doc_result_chars_total": 2832,
+        "mean_latency_ms": 4401.45,
+        "estimated_cost_usd": 0.002358,
+        "estimated_cost_per_1000_queries_usd": 0.4715,
+        "sentry_trace_ids": [
+          "8df46b8f347a44a98f559b04ffa48426"
+        ],
+        "sentry_agent_span_ids": [
+          "bd7dce71260d7275",
+          "a90d91f112da2d3e",
+          "ba702ee034d2e6bd",
+          "834e5eee2d983846",
+          "9c5c35703ad0e18d"
+        ]
+      }
+    },
+    {
+      "repeat": 3,
+      "baseline": {
+        "answers_correct": 5,
+        "llm_calls": 16,
+        "tool_calls": 12,
+        "tool_errors": 0,
+        "input_tokens": 22629,
+        "cached_input_tokens": 14592,
+        "output_tokens": 648,
+        "total_tokens": 23277,
+        "read_doc_result_chars_total": 6858,
+        "mean_latency_ms": 4166.93,
+        "estimated_cost_usd": 0.002689,
+        "estimated_cost_per_1000_queries_usd": 0.5378,
+        "sentry_trace_ids": [
+          "8df46b8f347a44a98f559b04ffa48426"
+        ],
+        "sentry_agent_span_ids": [
+          "aeee10a186b3b98b",
+          "ad995cd67fe78944",
+          "a9ee3aeb04a95487",
+          "b993b7320a56e4f5",
+          "84ec662190baaf22"
+        ]
+      },
+      "fixed": {
+        "answers_correct": 4,
+        "llm_calls": 19,
+        "tool_calls": 17,
+        "tool_errors": 2,
+        "input_tokens": 22343,
+        "cached_input_tokens": 10496,
+        "output_tokens": 604,
+        "total_tokens": 22947,
+        "read_doc_result_chars_total": 5532,
+        "mean_latency_ms": 4720.85,
+        "estimated_cost_usd": 0.002927,
+        "estimated_cost_per_1000_queries_usd": 0.5853,
+        "sentry_trace_ids": [
+          "8df46b8f347a44a98f559b04ffa48426"
+        ],
+        "sentry_agent_span_ids": [
+          "b4762007bd58080c",
+          "84a1dc2644b16f06",
+          "93f67c3cae26521b",
+          "87cd34fdb928728e",
+          "a83ed9d9015ead57"
+        ]
+      }
+    }
+  ],
+  "across_repeats": {
+    "baseline": {
+      "input_tokens": {
+        "values": [
+          22647,
+          22853,
+          22629
+        ],
+        "min": 22629,
+        "max": 22853,
+        "mean": 22709.6667
+      },
+      "total_tokens": {
+        "values": [
+          23298,
+          23554,
+          23277
+        ],
+        "min": 23277,
+        "max": 23554,
+        "mean": 23376.3333
+      },
+      "llm_calls": {
+        "values": [
+          16,
+          16,
+          16
+        ],
+        "min": 16,
+        "max": 16,
+        "mean": 16.0
+      },
+      "tool_errors": {
+        "values": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      "answers_correct": {
+        "values": [
+          5,
+          5,
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "mean": 5.0
+      },
+      "mean_latency_ms": {
+        "values": [
+          4122.71,
+          4630.75,
+          4166.93
+        ],
+        "min": 4122.71,
+        "max": 4630.75,
+        "mean": 4306.7967
+      },
+      "estimated_cost_usd": {
+        "values": [
+          0.002866,
+          0.002812,
+          0.002689
+        ],
+        "min": 0.002689,
+        "max": 0.002866,
+        "mean": 0.0028
+      },
+      "estimated_cost_per_1000_queries_usd": {
+        "values": [
+          0.5732,
+          0.5623,
+          0.5378
+        ],
+        "min": 0.5378,
+        "max": 0.5732,
+        "mean": 0.5578
+      }
+    },
+    "fixed": {
+      "input_tokens": {
+        "values": [
+          15945,
+          15945,
+          22343
+        ],
+        "min": 15945,
+        "max": 22343,
+        "mean": 18077.6667
+      },
+      "total_tokens": {
+        "values": [
+          16401,
+          16400,
+          22947
+        ],
+        "min": 16400,
+        "max": 22947,
+        "mean": 18582.6667
+      },
+      "llm_calls": {
+        "values": [
+          18,
+          18,
+          19
+        ],
+        "min": 18,
+        "max": 19,
+        "mean": 18.3333
+      },
+      "tool_errors": {
+        "values": [
+          2,
+          2,
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "mean": 2.0
+      },
+      "answers_correct": {
+        "values": [
+          4,
+          4,
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "mean": 4.0
+      },
+      "mean_latency_ms": {
+        "values": [
+          4134.78,
+          4401.45,
+          4720.85
+        ],
+        "min": 4134.78,
+        "max": 4720.85,
+        "mean": 4419.0267
+      },
+      "estimated_cost_usd": {
+        "values": [
+          0.002435,
+          0.002358,
+          0.002927
+        ],
+        "min": 0.002358,
+        "max": 0.002927,
+        "mean": 0.0026
+      },
+      "estimated_cost_per_1000_queries_usd": {
+        "values": [
+          0.487,
+          0.4715,
+          0.5853
+        ],
+        "min": 0.4715,
+        "max": 0.5853,
+        "mean": 0.5146
+      }
+    }
+  },
+  "estimated_cost_all_repeats_usd": 0.016087
+}

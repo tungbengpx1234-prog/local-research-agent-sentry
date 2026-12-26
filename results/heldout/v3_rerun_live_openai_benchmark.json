@@ -1,0 +1,623 @@
+{
+  "mode": "live_openai_validation",
+  "run_started_utc": "2026-12-26T09:27:12+00:00",
+  "model_requested": "gpt-4o-mini",
+  "temperature": 0.0,
+  "max_output_tokens": 400,
+  "sdk_versions": {
+    "openai": "3.76.1",
+    "sentry_sdk": "3.1.0",
+    "python": "3.13.5"
+  },
+  "token_source": "OpenAI API usage.prompt_tokens / usage.completion_tokens (billed tokens)",
+  "pricing": {
+    "input_usd_per_1m": 0.15,
+    "cached_input_usd_per_1m": 0.075,
+    "output_usd_per_1m": 0.6,
+    "source": "https://developers.openai.com/api/docs/pricing (gpt-4o-mini, Standard tier)"
+  },
+  "sentry": {
+    "sent_to_sentry": true,
+    "capture": "LocalCaptureTransport (real sentry-sdk v2 span envelopes) + forwarded to SENTRY_DSN"
+  },
+  "baseline": {
+    "queries_run": 5,
+    "conversations": 3,
+    "answers_correct": 5,
+    "sentry_spans_captured": 35,
+    "agent_spans": 5,
+    "llm_calls": 15,
+    "chat_spans_captured": 15,
+    "tool_calls": 15,
+    "tool_spans_captured": 15,
+    "tool_errors": 0,
+    "tool_error_spans_captured": 0,
+    "tool_errors_by_name": {},
+    "tool_error_types": {},
+    "read_doc_calls": 5,
+    "read_doc_result_chars_total": 6795,
+    "read_doc_result_chars_mean": 1359.0,
+    "input_tokens": 18897,
+    "cached_input_tokens": 8576,
+    "output_tokens": 699,
+    "total_tokens": 19596,
+    "mean_tokens_per_query": 3919.2,
+    "total_latency_ms": 26602.85,
+    "mean_latency_ms": 5320.57,
+    "estimated_cost_usd": 0.002611,
+    "estimated_cost_per_1000_queries_usd": 0.5222,
+    "response_models": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "sentry_trace_ids": [
+      "cef00e95dd15481faa7c7891246efc30"
+    ],
+    "sentry_agent_span_ids": [
+      "b89e2a913742d100",
+      "8f126774b9ba7530",
+      "b7bfb5912eaa9db4",
+      "b304c9d043458ee2",
+      "ae3b2d9aec52168c"
+    ]
+  },
+  "fixed": {
+    "queries_run": 5,
+    "conversations": 3,
+    "answers_correct": 4,
+    "sentry_spans_captured": 38,
+    "agent_spans": 5,
+    "llm_calls": 18,
+    "chat_spans_captured": 18,
+    "tool_calls": 15,
+    "tool_spans_captured": 15,
+    "tool_errors": 0,
+    "tool_error_spans_captured": 0,
+    "tool_errors_by_name": {},
+    "tool_error_types": {},
+    "read_doc_calls": 7,
+    "read_doc_result_chars_total": 3060,
+    "read_doc_result_chars_mean": 437.1,
+    "input_tokens": 9938,
+    "cached_input_tokens": 0,
+    "output_tokens": 628,
+    "total_tokens": 10566,
+    "mean_tokens_per_query": 2113.2,
+    "total_latency_ms": 23800.91,
+    "mean_latency_ms": 4760.18,
+    "estimated_cost_usd": 0.001868,
+    "estimated_cost_per_1000_queries_usd": 0.3735,
+    "response_models": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "sentry_trace_ids": [
+      "cef00e95dd15481faa7c7891246efc30"
+    ],
+    "sentry_agent_span_ids": [
+      "8a269b0216ac35e7",
+      "b6b76a1ba24a6a1b",
+      "ad44f4db71181dc5",
+      "bceb12e853828491",
+      "b6b22b827c8d3901"
+    ]
+  },
+  "comparison": {
+    "input_tokens_change_pct": -47.4,
+    "total_tokens_change_pct": -46.1,
+    "llm_calls_change_pct": 20.0,
+    "tool_calls_change_pct": 0.0,
+    "tool_errors_baseline": 0,
+    "tool_errors_fixed": 0,
+    "mean_latency_change_pct": -10.5,
+    "estimated_cost_change_pct": -28.5
+  },
+  "per_query_baseline": [
+    {
+      "id": "L1",
+      "conversation_id": "conv_v3_pricing_01_baseline",
+      "scenario": "multi-step tool use + retry trap (read_doc .md suffix, calculate $ / %)",
+      "query": "What is the annual cost of the Growth plan with the 15% annual prepaid discount?",
+      "expected": "$3,049.80 = 299 * 12 * 0.85",
+      "answer": "The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80. [pricing_and_quotas.md]",
+      "answer_correct": true,
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 4166,
+      "cached_input_tokens": 1152,
+      "output_tokens": 92,
+      "total_tokens": 4258,
+      "wall_latency_ms": 7363.47,
+      "openai_api_latency_ms": 7358.6,
+      "estimated_cost_usd": 0.000594,
+      "sentry_trace_id": "cef00e95dd15481faa7c7891246efc30",
+      "sentry_agent_span_id": "b89e2a913742d100",
+      "openai_response_ids": [
+        "chatcmpl-EzIKdHUn7cCthEfYu08gdZnFmS0fi",
+        "chatcmpl-EzIKfYfT2d6pizgqhzfilOaXGoYxj",
+        "chatcmpl-EzIKg8g7vdteuXtaUVWTlq8z5qFpA",
+        "chatcmpl-EzIKiAVuzdw1M5nkjevmx2QhpVPST"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "L2",
+      "conversation_id": "conv_v3_pricing_01_baseline",
+      "scenario": "multi-turn follow-up (history replay / context growth)",
+      "query": "And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?",
+      "expected": "$15,289.80 = 1,499 * 12 * 0.85",
+      "answer": "The annual cost of the Enterprise plan with the 15% annual prepaid discount is $15,289.80. [pricing_and_quotas.md]",
+      "answer_correct": true,
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "input_tokens": 2948,
+      "cached_input_tokens": 2688,
+      "output_tokens": 90,
+      "total_tokens": 3038,
+      "wall_latency_ms": 4200.83,
+      "openai_api_latency_ms": 4198.23,
+      "estimated_cost_usd": 0.000295,
+      "sentry_trace_id": "cef00e95dd15481faa7c7891246efc30",
+      "sentry_agent_span_id": "8f126774b9ba7530",
+      "openai_response_ids": [
+        "chatcmpl-EzIKjjNZf3AsAfP8D4e9Gm37hSBHL",
+        "chatcmpl-EzIKm4AnEHmGe64H7kqRVJOknlwk2"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "L3",
+      "conversation_id": "conv_v3_pricing_01_baseline",
+      "scenario": "oversized tool payload (full document + appendix) + overage arithmetic",
+      "query": "Calculate the total monthly cost on Starter if we use 50 million tokens (including overage).",
+      "expected": "$94.00 = 49 + (50 - 25) * 1.80",
+      "answer": "The total monthly cost on the Starter plan for using 50 million tokens (including overage) is $94.00. This includes the base fee of $49.00 and an overage cost of $45.00.",
+      "answer_correct": true,
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "input_tokens": 3371,
+      "cached_input_tokens": 3072,
+      "output_tokens": 99,
+      "total_tokens": 3470,
+      "wall_latency_ms": 2918.69,
+      "openai_api_latency_ms": 2917.18,
+      "estimated_cost_usd": 0.000335,
+      "sentry_trace_id": "cef00e95dd15481faa7c7891246efc30",
+      "sentry_agent_span_id": "b7bfb5912eaa9db4",
+      "openai_response_ids": [
+        "chatcmpl-EzIKnz0xT8FrDJrgPncLEQGhTuwpq",
+        "chatcmpl-EzIKppwqY1Qarfsg7qt7TIaOONLE2"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "L4",
+      "conversation_id": "conv_v3_reliability_02_baseline",
+      "scenario": "multi-step reasoning + rate calculation from an incident report",
+      "query": "What caused the November 2026 incident and how many requests failed per minute?",
+      "expected": "schema mismatch (shard_id string vs integer) + retry storm; ~497.3 failed requests/min (18,400 / 37)",
+      "answer": "The November 2026 incident, identified as INC-2026-1104, was caused by a schema mismatch in the Query Router client, which sent `shard_id` as a string instead of an integer during a canary deployment. This led to the Vector Index rejecting malformed payloads with HTTP 400 errors. However, the router's retry middleware mistakenly treated these HTTP 400 responses as transient errors and retried the requests five times without any backoff, resulting in a traffic surge that saturated worker connection pools.\n\nDuring the incident, approximately 18,400 tenant requests failed, which translates to about **497 requests failing per minute** over the 37-minute duration of the incident. \n\nFor further details, you can refer to the incident postmortem document [incident_2026_11].",
+      "answer_correct": true,
+      "llm_calls": 4,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "input_tokens": 5016,
+      "cached_input_tokens": 1664,
+      "output_tokens": 251,
+      "total_tokens": 5267,
+      "wall_latency_ms": 7667.86,
+      "openai_api_latency_ms": 7664.13,
+      "estimated_cost_usd": 0.000778,
+      "sentry_trace_id": "cef00e95dd15481faa7c7891246efc30",
+      "sentry_agent_span_id": "b304c9d043458ee2",
+      "openai_response_ids": [
+        "chatcmpl-EzIKqfNcBAAPBkAeRMuCk6zNqfBXp",
+        "chatcmpl-EzIKsTrGRqml1y71Z8cEOiyjoHD1f",
+        "chatcmpl-EzIKuLyHwCAdhOf1I2Atlz8jCYl9r",
+        "chatcmpl-EzIKvPnSKwtdqvCKIAyNvtEe93oPU"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "L5",
+      "conversation_id": "conv_v3_security_03_baseline",
+      "scenario": "two-fact lookup across one security document",
+      "query": "How often do service-to-service mTLS certificates rotate and what is the max security bounty?",
+      "expected": "every 24 hours; up to $15,000",
+      "answer": "Service-to-service mTLS certificates rotate automatically every 24 hours. Additionally, external security researchers can report vulnerabilities, with critical remote code execution findings qualifying for a maximum bounty of up to $15,000. \n\nFor further details, please refer to the NebulaCloud Security & Data Handling Policy [security_policy.md].",
+      "answer_correct": true,
+      "llm_calls": 3,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "input_tokens": 3396,
+      "cached_input_tokens": 0,
+      "output_tokens": 167,
+      "total_tokens": 3563,
+      "wall_latency_ms": 4452.0,
+      "openai_api_latency_ms": 4447.71,
+      "estimated_cost_usd": 0.00061,
+      "sentry_trace_id": "cef00e95dd15481faa7c7891246efc30",
+      "sentry_agent_span_id": "ae3b2d9aec52168c",
+      "openai_response_ids": [
+        "chatcmpl-EzIKy31Ef6lvUMLWtyV1yXPJBAVJM",
+        "chatcmpl-EzIKzWJC60WNTdHUGxVi4lkLWIvry",
+        "chatcmpl-EzIL1GCuUGCeimTWuXIXzcQ6c65u9"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    }
+  ],
+  "per_query_fixed": [
+    {
+      "id": "L1",
+      "conversation_id": "conv_v3_pricing_01_fixed",
+      "scenario": "multi-step tool use + retry trap (read_doc .md suffix, calculate $ / %)",
+      "query": "What is the annual cost of the Growth plan with the 15% annual prepaid discount?",
+      "expected": "$3,049.80 = 299 * 12 * 0.85",
+      "answer": "The annual cost of the Growth plan with the 15% annual prepaid discount is $3,049.80 [pricing_and_quotas].",
+      "answer_correct": true,
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 2071,
+      "cached_input_tokens": 0,
+      "output_tokens": 97,
+      "total_tokens": 2168,
+      "wall_latency_ms": 4549.02,
+      "openai_api_latency_ms": 4545.02,
+      "estimated_cost_usd": 0.000369,
+      "sentry_trace_id": "cef00e95dd15481faa7c7891246efc30",
+      "sentry_agent_span_id": "8a269b0216ac35e7",
+      "openai_response_ids": [
+        "chatcmpl-EzIL23dCI5cLnD85Jc18tNqkP9vlf",
+        "chatcmpl-EzIL3j0Sj6k280WfseLEFZljWKIGw",
+        "chatcmpl-EzIL4K9TXx6YUg6l14YCyK1BXecn8",
+        "chatcmpl-EzIL6LJUGViDY8zY4sCoIXFQRtuH0"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "L2",
+      "conversation_id": "conv_v3_pricing_01_fixed",
+      "scenario": "multi-turn follow-up (history replay / context growth)",
+      "query": "And what is the annual cost of the Enterprise plan with the same 15% annual prepaid discount?",
+      "expected": "$15,289.80 = 1,499 * 12 * 0.85",
+      "answer": "The annual cost of the Enterprise plan with the 15% annual prepaid discount is $15,289.80 [pricing_and_quotas].",
+      "answer_correct": true,
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 2302,
+      "cached_input_tokens": 0,
+      "output_tokens": 98,
+      "total_tokens": 2400,
+      "wall_latency_ms": 4435.19,
+      "openai_api_latency_ms": 4431.46,
+      "estimated_cost_usd": 0.000404,
+      "sentry_trace_id": "cef00e95dd15481faa7c7891246efc30",
+      "sentry_agent_span_id": "b6b76a1ba24a6a1b",
+      "openai_response_ids": [
+        "chatcmpl-EzIL7GW14aWHyqfuYVYpiwTEYcHa3",
+        "chatcmpl-EzIL89713wnhFFyo8nT6to21YGN57",
+        "chatcmpl-EzIL9G1s6ycYOFE3UUBAmZ6IX6h2J",
+        "chatcmpl-EzILAefCL98N1MMJzA15Otpg1B62R"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "L3",
+      "conversation_id": "conv_v3_pricing_01_fixed",
+      "scenario": "oversized tool payload (full document + appendix) + overage arithmetic",
+      "query": "Calculate the total monthly cost on Starter if we use 50 million tokens (including overage).",
+      "expected": "$94.00 = 49 + (50 - 25) * 1.80",
+      "answer": "The total monthly cost on the Starter plan for using 50 million tokens (including overage) is $94.00 [pricing_and_quotas].",
+      "answer_correct": true,
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 2668,
+      "cached_input_tokens": 0,
+      "output_tokens": 99,
+      "total_tokens": 2767,
+      "wall_latency_ms": 4766.1,
+      "openai_api_latency_ms": 4762.24,
+      "estimated_cost_usd": 0.00046,
+      "sentry_trace_id": "cef00e95dd15481faa7c7891246efc30",
+      "sentry_agent_span_id": "ad44f4db71181dc5",
+      "openai_response_ids": [
+        "chatcmpl-EzILBcUUvzH9dSYwVFPqN99nM0SW8",
+        "chatcmpl-EzILDgLUegHfWY4NVfgvfvu4Mb3oA",
+        "chatcmpl-EzILExydeYWircG1KMLEJeoWqjiuJ",
+        "chatcmpl-EzILFcESZh051eiqNEBUGmpsxGuie"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "L4",
+      "conversation_id": "conv_v3_reliability_02_fixed",
+      "scenario": "multi-step reasoning + rate calculation from an incident report",
+      "query": "What caused the November 2026 incident and how many requests failed per minute?",
+      "expected": "schema mismatch (shard_id string vs integer) + retry storm; ~497.3 failed requests/min (18,400 / 37)",
+      "answer": "The November 2026 incident was caused by a schema mismatch in the Query Router client, which sent `shard_id` as a string instead of an integer during a canary deployment. This led to the Vector Index rejecting malformed payloads with HTTP 400 errors. However, the router's retry middleware mistakenly treated these errors as transient, resulting in 5 retries with zero backoff, which multiplied traffic by 6 times and saturated worker connection pools.\n\nDuring the incident, approximately 18,400 tenant requests failed over a duration of 37 minutes, leading to a failure rate of about 6.4% [incident_2026_11].",
+      "answer_correct": false,
+      "llm_calls": 3,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 1465,
+      "cached_input_tokens": 0,
+      "output_tokens": 215,
+      "total_tokens": 1680,
+      "wall_latency_ms": 5512.11,
+      "openai_api_latency_ms": 5508.9,
+      "estimated_cost_usd": 0.000349,
+      "sentry_trace_id": "cef00e95dd15481faa7c7891246efc30",
+      "sentry_agent_span_id": "bceb12e853828491",
+      "openai_response_ids": [
+        "chatcmpl-EzILGmSWarEuQDKintimqlcb6sE1V",
+        "chatcmpl-EzILHYhknag4EL0ZUWpr54Za1NMW5",
+        "chatcmpl-EzILJq9A6u93F1M0JjbcxqMCseTRP"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    },
+    {
+      "id": "L5",
+      "conversation_id": "conv_v3_security_03_fixed",
+      "scenario": "two-fact lookup across one security document",
+      "query": "How often do service-to-service mTLS certificates rotate and what is the max security bounty?",
+      "expected": "every 24 hours; up to $15,000",
+      "answer": "Service-to-service mTLS certificates rotate automatically every 24 hours. The maximum security bounty for critical remote code execution findings is up to $15,000 [security_policy].",
+      "answer_correct": true,
+      "llm_calls": 3,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "input_tokens": 1432,
+      "cached_input_tokens": 0,
+      "output_tokens": 119,
+      "total_tokens": 1551,
+      "wall_latency_ms": 4538.49,
+      "openai_api_latency_ms": 4534.99,
+      "estimated_cost_usd": 0.000286,
+      "sentry_trace_id": "cef00e95dd15481faa7c7891246efc30",
+      "sentry_agent_span_id": "b6b22b827c8d3901",
+      "openai_response_ids": [
+        "chatcmpl-EzILMlAuRKIF6ekaThvGV2beFdetK",
+        "chatcmpl-EzILNcDbQDaorPRU0yBItxgJw1I0l",
+        "chatcmpl-EzILPdzKag6YL83lS2rXFgOkcoVuN"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ]
+    }
+  ],
+  "repeats": 1,
+  "detailed_repeat": 1,
+  "repeat_summaries": [
+    {
+      "repeat": 1,
+      "baseline": {
+        "answers_correct": 5,
+        "llm_calls": 15,
+        "tool_calls": 15,
+        "tool_errors": 0,
+        "input_tokens": 18897,
+        "cached_input_tokens": 8576,
+        "output_tokens": 699,
+        "total_tokens": 19596,
+        "read_doc_result_chars_total": 6795,
+        "mean_latency_ms": 5320.57,
+        "estimated_cost_usd": 0.002611,
+        "estimated_cost_per_1000_queries_usd": 0.5222,
+        "sentry_trace_ids": [
+          "cef00e95dd15481faa7c7891246efc30"
+        ],
+        "sentry_agent_span_ids": [
+          "b89e2a913742d100",
+          "8f126774b9ba7530",
+          "b7bfb5912eaa9db4",
+          "b304c9d043458ee2",
+          "ae3b2d9aec52168c"
+        ]
+      },
+      "fixed": {
+        "answers_correct": 4,
+        "llm_calls": 18,
+        "tool_calls": 15,
+        "tool_errors": 0,
+        "input_tokens": 9938,
+        "cached_input_tokens": 0,
+        "output_tokens": 628,
+        "total_tokens": 10566,
+        "read_doc_result_chars_total": 3060,
+        "mean_latency_ms": 4760.18,
+        "estimated_cost_usd": 0.001868,
+        "estimated_cost_per_1000_queries_usd": 0.3735,
+        "sentry_trace_ids": [
+          "cef00e95dd15481faa7c7891246efc30"
+        ],
+        "sentry_agent_span_ids": [
+          "8a269b0216ac35e7",
+          "b6b76a1ba24a6a1b",
+          "ad44f4db71181dc5",
+          "bceb12e853828491",
+          "b6b22b827c8d3901"
+        ]
+      }
+    }
+  ],
+  "across_repeats": {
+    "baseline": {
+      "input_tokens": {
+        "values": [
+          18897
+        ],
+        "min": 18897,
+        "max": 18897,
+        "mean": 18897.0
+      },
+      "total_tokens": {
+        "values": [
+          19596
+        ],
+        "min": 19596,
+        "max": 19596,
+        "mean": 19596.0
+      },
+      "llm_calls": {
+        "values": [
+          15
+        ],
+        "min": 15,
+        "max": 15,
+        "mean": 15.0
+      },
+      "tool_errors": {
+        "values": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      "answers_correct": {
+        "values": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "mean": 5.0
+      },
+      "mean_latency_ms": {
+        "values": [
+          5320.57
+        ],
+        "min": 5320.57,
+        "max": 5320.57,
+        "mean": 5320.57
+      },
+      "estimated_cost_usd": {
+        "values": [
+          0.002611
+        ],
+        "min": 0.002611,
+        "max": 0.002611,
+        "mean": 0.0026
+      },
+      "estimated_cost_per_1000_queries_usd": {
+        "values": [
+          0.5222
+        ],
+        "min": 0.5222,
+        "max": 0.5222,
+        "mean": 0.5222
+      }
+    },
+    "fixed": {
+      "input_tokens": {
+        "values": [
+          9938
+        ],
+        "min": 9938,
+        "max": 9938,
+        "mean": 9938.0
+      },
+      "total_tokens": {
+        "values": [
+          10566
+        ],
+        "min": 10566,
+        "max": 10566,
+        "mean": 10566.0
+      },
+      "llm_calls": {
+        "values": [
+          18
+        ],
+        "min": 18,
+        "max": 18,
+        "mean": 18.0
+      },
+      "tool_errors": {
+        "values": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "mean": 0.0
+      },
+      "answers_correct": {
+        "values": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "mean": 4.0
+      },
+      "mean_latency_ms": {
+        "values": [
+          4760.18
+        ],
+        "min": 4760.18,
+        "max": 4760.18,
+        "mean": 4760.18
+      },
+      "estimated_cost_usd": {
+        "values": [
+          0.001868
+        ],
+        "min": 0.001868,
+        "max": 0.001868,
+        "mean": 0.0019
+      },
+      "estimated_cost_per_1000_queries_usd": {
+        "values": [
+          0.3735
+        ],
+        "min": 0.3735,
+        "max": 0.3735,
+        "mean": 0.3735
+      }
+    }
+  },
+  "estimated_cost_all_repeats_usd": 0.004479
+}

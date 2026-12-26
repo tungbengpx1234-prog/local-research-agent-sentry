@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .llm import BaseLLM, DeterministicLocalLLM, OpenAIChatLLM
-from .tools import ResearchToolbox
+from .tools import ResearchToolbox, _extract_sections
 from .tracing import (
     set_conversation_context,
     start_agent_span,
@@ -62,7 +62,7 @@ FIXED_SYSTEM_PROMPT = """You are NebulaCloud's Local Research Agent.
 #     rate instead of the derived ~497 failed requests/min.
 LIVE_FIXED_SYSTEM_PROMPT = """You are NebulaCloud's Local Research Agent.
 1. First check the earlier turns of this conversation, including previous tool results. If the facts needed for the current question are already there (for example a pricing table read earlier), reuse them directly and do NOT call search_docs or read_doc again.
-2. Only if the needed facts are not already in the conversation: call search_docs once to find the canonical doc_id, then call read_doc once with that doc_id. read_doc returns every section of the document except the appendices, so every number the question needs (counts, durations, prices, discounts) is available.
+2. Only if the needed facts are not already in the conversation: call search_docs once to find the canonical doc_id, then call read_doc once with that doc_id. read_doc returns the document without its appendices, plus any section you name. It lists what it left out in omitted_sections. If the answer could be in an omitted section, call read_doc again with that section.
 3. If the question asks for any derived number (a rate per minute, total, annual cost, discount, overage, ratio, or any arithmetic across retrieved numbers), you MUST call calculate with the retrieved numbers and report its exact result, even if the document already states a percentage. Example: "how many requests failed per minute" = total failed requests / incident duration in minutes, computed with calculate. Use the totals stated in the document (not retry counts or multipliers). Never answer a rate question with a percentage. Keep units consistent: if the usage is given in millions of tokens and the overage rate is per 1M tokens, multiply the overage in millions directly by that rate; do not divide by 1,000,000 again.
 4. Answer concisely with exact numbers and cite the doc_id in brackets."""
 
@@ -144,6 +144,29 @@ class LocalResearchAgent:
                 continue
             compacted.append(msg)
         return compacted
+
+    def _read_doc_live(self, doc_id: str, section: str | None = None) -> dict[str, Any]:
+        """v3.2: return the compact document, add the section the model asked for, and say what is missing.
+
+        v3.1 silently deleted the model's "section" argument before running the tool, so a request
+        for an appendix came back without it and nothing in the result or the tool span said so.
+        """
+        result = self.toolbox.read_doc(doc_id=doc_id)
+        path = self.toolbox.corpus_dir / f"{result['doc_id']}.md"
+        sections = _extract_sections(path.read_text(encoding="utf-8"))
+        omitted = [h for h in sections if h.lower().startswith("appendix")]
+        if section:
+            wanted = [h for h in sections if section.lower() in h.lower()]
+            if not wanted:
+                result["section_not_found"] = section
+            for heading in wanted:
+                if heading in omitted:
+                    result["content"] += "\n\n" + sections[heading]
+                    omitted.remove(heading)
+        result["section"] = "all_except_omitted"
+        result["omitted_sections"] = omitted
+        result["chars"] = len(result["content"])
+        return result
 
     def run(
         self,
@@ -238,11 +261,6 @@ class LocalResearchAgent:
                     tool_calls_count += 1
                     t_name = tc["name"]
                     t_args = tc["arguments"]
-                    if self.live_tuned and t_name == "read_doc" and isinstance(t_args, dict) and "section" in t_args:
-                        # v3.1 live tuning: section scoping made gpt-4o-mini miss the incident Summary
-                        # (failed-request count and duration) on L4, so live reads return the compact
-                        # document without appendices (read_doc without "section").
-                        t_args = {k: v for k, v in t_args.items() if k != "section"}
                     with start_tool_span(
                         tool_name=t_name,
                         agent_name=self.agent_name,
@@ -251,7 +269,10 @@ class LocalResearchAgent:
                         conversation_id=conversation_id,
                     ) as tool_span:
                         try:
-                            tool_output = self.toolbox.execute(t_name, t_args)
+                            if self.live_tuned and t_name == "read_doc":
+                                tool_output = self._read_doc_live(**t_args)
+                            else:
+                                tool_output = self.toolbox.execute(t_name, t_args)
                             serialized = json.dumps(tool_output)
                             tool_span.set_attribute("gen_ai.tool.call.result", serialized)
                         except Exception as exc:

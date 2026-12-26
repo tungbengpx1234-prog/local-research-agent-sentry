@@ -10,6 +10,12 @@
 
 A zero-cost ($0) Python AI research agent instrumented with **Sentry Python SDK 3.x Agent Tracing** (`gen_ai.invoke_agent`, `gen_ai.chat`, `gen_ai.execute_tool`, and `sentry_sdk.ai.set_conversation_id`).
 
+> **Read this first.** The headline numbers in the next sections (14 tool errors, -75.4% input tokens) come from a scripted stand-in for the model, not from a real model. The live `gpt-4o-mini` results are smaller and tell a different story:
+>
+> - v3.1 silently deleted the `section` argument that the model sent to `read_doc`. The `gen_ai.chat` span shows the request and the `gen_ai.execute_tool` span shows it missing (`results/heldout/`).
+> - v3.2 passes the request through and lists omitted sections. It got 5 of 5 on the tuning questions, 5 of 5 on the first held-out set and 4 of 5 on the second, in every repeat. The baseline got 5 of 5 on all three (`results/v3.2/`).
+> - Reproduce with `live_openai_benchmark.py`, `heldout_benchmark.py` and `heldout2_benchmark.py`.
+
 ---
 
 ## The Problem
